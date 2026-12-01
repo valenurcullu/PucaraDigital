@@ -1,6 +1,6 @@
 # Estado actual de Pucará Digital
 
-Actualizado el 27 de noviembre de 2026. El Hito 2 partió de `af9f5b7`, sincronizado con la rama principal de GitHub al inicio. El desarrollo activo usa el clon del escritorio de Windows.
+Actualizado el 1 de diciembre de 2026. El Hito 2 partió de `af9f5b7`, sincronizado con la rama principal de GitHub al inicio. El desarrollo activo usa el clon del escritorio de Windows.
 
 ## Aplicación
 
@@ -9,6 +9,18 @@ La implementación del [handoff de Claude Design](../design/Mobile%20app%20desig
 Agenda permite ver la semana de toda la familia o de una sola persona. Combina las reservas e inscripciones de la sesión del titular con los compromisos ficticios asociados al vínculo seleccionado. Carnet y Cuenta consultan los mismos números de socio y categorías. Los QR de muestra contienen texto público de demostración. Las preferencias de notificación se conservan en memoria durante la sesión de la pestaña. [Comparación con el handoff](design/verification/2026-11-24-agenda-carnet-cuenta.jpg).
 
 Pádel muestra 14 días, una sola cancha, turnos de 90 minutos y el precio del lector. El socio puede ensayar pago o uso de crédito, revisar su reserva, modificarla conservando el turno anterior hasta confirmar y probar una cancelación elegible de ejemplo. Modificar abre el selector de día y horario dentro de la misma hoja de detalle. Confirmar actualiza la reserva existente y vuelve a su detalle con el nuevo horario. Volver, cerrar o deslizar hacia abajo desde el tirador descarta el borrador. Mis reservas, Inicio y Agenda comparten la sesión en memoria. La elegibilidad real queda en PostgreSQL. [Verificaciones](verification.md).
+
+## Estabilización web móvil — 1 de diciembre
+
+Se conservan NativeTabs y sus opciones nativas, extraídas a `components/member-tabs.tsx`. La variante web utiliza las pestañas JS ya incluidas en Expo Router, en el flujo del navegador, con altura de contenido y safe areas medidas. Las pestañas inactivas conservan su estado montado pero quedan fuera del layout, del foco y de la accesibilidad. Esto evita controles duplicados al volver desde Agenda.
+
+AppIcon reutiliza Material Symbols para web mediante el campo `web` que faltaba en los nombres de SymbolView. iOS y Android mantienen sus símbolos. Se agregaron las variantes de navegación. El regreso web usa un control accesible Volver, sin etiquetas técnicas; los stacks nativos conservan el botón y gesto del sistema.
+
+La envoltura web mantiene un aviso DEMO discreto por encima del contenido y recalcula las áreas seguras para la navegación inferior. La plantilla SPA es española, usa viewport-fit=cover, altura dinámica y foco visible de teclado. No se cambiaron datos, estados ni reglas de los módulos.
+
+Pasaron 95 tests, lint, TypeScript, formato, build Next y exportaciones Expo web/iOS/Android. Se verificaron recorridos en Chromium y WebKit automatizados, 320/390/430 px, horizontal y tablet, scroll, hojas y teclado; además gestos táctiles simulados en Chromium. Falta aceptación física en Safari/iPhone y Chrome/Android, teclado real y VoiceOver/TalkBack. [Capturas](design/verification/2026-12-01-web-movil.jpg).
+
+El artefacto de demo es `apps/mobile/dist/web`, independiente de Metro. Publicación HTTPS y QR público pendientes. Quinchos, contenido de beneficios/eventos y reinicio/persistencia de demo conservan los faltantes de la auditoría: este bloque sólo estabiliza presentación y navegación.
 
 ## Fixture de Rugby y Hockey
 
@@ -32,7 +44,7 @@ El estado vive en el proveedor compartido de la sesión. La rutina es un ejemplo
 
 El registro de series permite revelar Eliminar con un deslizamiento horizontal, o usar el menú accesible de cada serie. Deshacer restaura la última eliminación con sus cargas y su estado. Registrar pesos es una preferencia por entrenamiento que conserva los valores al apagarse. Marcar todas como hechas actualiza el progreso sin registrar las sugerencias como cargas o repeticiones realizadas. Finalizar permanece separado. Las filas sin valores confirmados muestran un guion en el registro. La rutina prescrita conserva sus ejercicios, series y repeticiones.
 
-Se retiraron el gráfico de progreso y el volumen de la vista del jugador. La demo incluye las dependencias de navegador compatibles con Expo y genera un artefacto web real en `apps/mobile/dist/web`. Los recorridos de Gimnasio y las inscripciones se probaron en Chromium. La barra web de NativeTabs requiere una adaptación de presentación antes de compartir la demo desde un QR público. Safari y los gestos físicos de iOS siguen pendientes de revisión.
+Se retiraron el gráfico de progreso y el volumen de la vista del jugador. La demo incluye las dependencias de navegador compatibles con Expo y genera un artefacto web real en `apps/mobile/dist/web`. Los recorridos de Gimnasio y las inscripciones se probaron en Chromium. La adaptación de la barra web se completó en el bloque de estabilización del 1 de diciembre. Safari y los gestos físicos de iOS siguen pendientes de revisión.
 
 ## Antecedente del 20 de noviembre — revisión táctil y Agenda semanal
 
@@ -56,7 +68,7 @@ En Windows se aplicaron migraciones y seed y se probaron autorización, integrid
 
 ## Para retomar
 
-1. Probar Fixture en iPhone: grupo/línea → jornada completa → Resultados → jornada anterior/siguiente → regreso. Confirmar con el club las categorías por línea y entregar las referencias deportivas. Probar en iPhone Gimnasio → eliminar → Deshacer → apagar/encender Registrar pesos → marcar todas → desmarcar una → finalizar. Validar la barra web en móvil y completar el despliegue HTTPS antes del QR público. Probar Yoga/Funcional para el titular y un menor, inscripción → Agenda → baja. Revisar teclado, VoiceOver, texto ampliado y gesto de regreso. Probar Perfil de Sofía → Ver carnet / Ver agenda y Pádel → Ver en Agenda. En otro equipo con contenedores, arrancar Supabase con PostgreSQL 17 y correr la batería sobre la base ficticia.
+1. Probar Fixture en iPhone: grupo/línea → jornada completa → Resultados → jornada anterior/siguiente → regreso. Confirmar con el club las categorías por línea y entregar las referencias deportivas. Probar en iPhone Gimnasio → eliminar → Deshacer → apagar/encender Registrar pesos → marcar todas → desmarcar una → finalizar. Aceptar la estabilización web en iPhone y Android físicos y completar el despliegue HTTPS antes del QR público. Probar Yoga/Funcional para el titular y un menor, inscripción → Agenda → baja. Revisar teclado, VoiceOver, texto ampliado y gesto de regreso. Probar Perfil de Sofía → Ver carnet / Ver agenda y Pádel → Ver en Agenda. En otro equipo con contenedores, arrancar Supabase con PostgreSQL 17 y correr la batería sobre la base ficticia.
 2. Validar la API con sesiones Auth reales de ambos clubes, incluidos vínculos revocados. Implementar el lector autenticado de disponibilidad para esta pantalla y verificar los rangos de fechas con turnos publicados en esa base.
 3. Acordar con el club verificación del padrón, permisos de menores, cancelación y reintegros. El pago real requiere además proveedor, retención y conciliación. Gimnasio con asignación de rutinas y registro de cargas sigue entre las prioridades deportivas tempranas.
 

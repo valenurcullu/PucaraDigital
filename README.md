@@ -45,6 +45,10 @@ Al ejecutar pnpm dev:mobile, escanear el QR de Metro desde Expo Go compatible, c
 
 Ejecutar las aplicaciones en terminales separadas. Web: http://localhost:3000. El demo no necesita variables de entorno. Los archivos `.env.example` documentan su selector público.
 
+## Demo en navegador móvil
+
+Exportar con `pnpm --filter @pucara/mobile exec expo export --platform web --output-dir dist/web`. Publicar el contenido de `apps/mobile/dist/web` desde la raíz de un hosting HTTPS con fallback SPA a index.html. Es la misma experiencia de socios, con barra inferior e iconos compatibles con navegador; el build Next es otra aplicación. No necesita Metro ni Supabase. Las interacciones siguen siendo ficticias y se reinician al recargar. El despliegue y QR público quedan pendientes.
+
 ## Calidad
 
 ```sh

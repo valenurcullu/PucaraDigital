@@ -14,13 +14,21 @@ Se implementan 11, 11b y 12 usando los tokens, botones y hojas existentes. La ru
 
 ## Cierre de la demo comercial
 
-La indicación más reciente del usuario agrega deslizamiento para eliminar una serie, menú accesible, Deshacer, interruptor nativo de pesos y acción para marcar todas como hechas. Estas acciones afectan el entrenamiento de la sesión. Se retira el gráfico de progreso del jugador. El registro conserva tiempo y series hechas y permite guardar al finalizar. Los componentes usan React Native y React Native Web. La apariencia de la barra del SDK en web requiere revisión para el QR público.
+La indicación más reciente del usuario agrega deslizamiento para eliminar una serie, menú accesible, Deshacer, interruptor nativo de pesos y acción para marcar todas como hechas. Estas acciones afectan el entrenamiento de la sesión. Se retira el gráfico de progreso del jugador. El registro conserva tiempo y series hechas y permite guardar al finalizar. Los componentes usan React Native y React Native Web. La barra web recibió la adaptación de plataforma del 1 de diciembre; sigue pendiente su aceptación física.
 
 ## Fixture por jornadas
 
 La referencia 14 mantiene fondo cálido, superficies blancas, marino y tipografía numérica Barlow. El segmentado de Yoga/Funcional se reutiliza para Rugby/Hockey y Próxima fecha/Resultados. Un nivel de chips elige grupo o línea; no hay selector de división ni hojas adicionales. Las flechas tienen áreas de 44 puntos y glifos visibles también en web.
 
 Las jornadas se presentan como listas compactas, agrupadas por día, con división/equipo, hora, rival y localía/sede por fila. Se conserva el orden del catálogo, no se supone un rival ni una sede común. En 320 puntos o con texto ampliado, rival y sede pasan debajo para evitar recortes. Los marcadores indican Pucará/rival. Rugby infantil sólo tiene encuentros. Los datos demo se identifican junto al selector.
+
+## Compatibilidad web móvil · 1 de diciembre
+
+El fallback web de NativeTabs del SDK fijado usa un menú superior fijo y sólo etiquetas. Se sustituye por la variante JS de pestañas en web, con cinco columnas, icono y etiqueta debajo, borde superior y colores aprobados. La altura se adapta al contenido y los insets; el tamaño mínimo de cada destino deja espacio para icono, texto y toque. NativeTabs permanece idéntico en iOS y Android.
+
+SymbolView recibe también el nombre Material en `web`. Se reutiliza la fuente local existente, sin kit de iconos adicional. El aviso DEMO usa los tokens de advertencia y permanece fuera del scroll. El regreso web usa flecha y Volver; el documento es español, admite viewport dinámico y conserva un indicador de foco marino. Las hojas y pantallas mantienen su diseño y estado.
+
+[Capturas de Expo web](design/verification/2026-12-01-web-movil.jpg). El contraste de etiquetas activas/inactivas y aviso DEMO se verifica junto a los controles existentes.
 
 ## Antecedente · 13 de noviembre de 2026
 

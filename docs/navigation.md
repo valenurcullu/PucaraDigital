@@ -1,6 +1,12 @@
 # Navegación nativa
 
-Actualizado el 27 de noviembre de 2026. Expo Router conserva cinco pestañas nativas. Cuenta aloja sus vistas secundarias en su propio stack. Inicio y Club alojan un stack cada uno para conservar su pestaña durante la consulta de Pádel.
+Actualizado el 1 de diciembre de 2026. Expo Router conserva cinco pestañas nativas. Cuenta aloja sus vistas secundarias en su propio stack. Inicio y Club alojan un stack cada uno para conservar su pestaña durante la consulta de Pádel.
+
+## Presentación web
+
+La variante `member-tabs.web.tsx` utiliza las pestañas JS incluidas en Expo Router, con los mismos destinos y stacks. La barra se mide en el flujo inferior, toma las áreas seguras del proveedor y crece con su contenido. No usa posiciones absolutas ni offsets para un modelo de teléfono. Las pestañas inactivas quedan ocultas mediante el layout por pantalla, conservando sus componentes y el estado compartido.
+
+El regreso web usa Volver y `navigation.goBack()`; admite teclado y mantiene la pila existente. iOS y Android conservan NativeTabs y sus controles de regreso del sistema. La envoltura y la plantilla de navegador son específicas de web.
 
 ## Rutas implementadas
 

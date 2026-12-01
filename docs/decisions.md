@@ -133,3 +133,11 @@ El pedido más reciente reemplaza la selección individual de divisiones. Una ú
 El catálogo conserva divisiones y agrega equipos opcionales (A/B/C) y ámbito de grupo en las jornadas. Los partidos preservan fecha/hora, rival y sede propios. La lista agrupa por día y mantiene el orden configurado. Inicio consume los mismos partidos de Primera. Hockey admite categorías diferentes entre líneas; la distribución demo no es información oficial. Rugby infantil excluye marcadores también desde el selector compartido.
 
 No cambia el modelo PostgreSQL ni se incorporan fuentes deportivas. La estructura oficial, publicación y mantenimiento administrativo siguen pendientes. Las nuevas imágenes mencionadas no estuvieron disponibles en esta sesión; se usó el handoff aprobado y la especificación funcional escrita.
+
+## ADR-024 — Presentación web sin cambiar navegación nativa (2026-12-01)
+
+La versión instalada del fallback web de NativeTabs dibuja un menú de texto superior fijo. Se conserva NativeTabs en iOS/Android y se utiliza la variante JS de pestañas del mismo Expo Router en web. Rutas, stacks, proveedor y estado de negocio siguen iguales. La barra participa del layout, se adapta a insets y contenido y las pestañas inactivas se ocultan sin desmontarlas, también para foco y lectores de pantalla.
+
+Se reutilizan los Material Symbols de expo-symbols proporcionando la variante web del nombre. No se agregan dependencias. La plantilla pública index.html conserva la exportación SPA existente y configura idioma español, viewport-fit=cover, altura dinámica y foco visible. El aviso demo y el botón de regreso web son presentación de plataforma. No se cambian permisos, reservas, créditos, pagos ni datos demo.
+
+La exportación y pruebas de navegador no sustituyen la aceptación física en iPhone y Android. Publicación HTTPS, contenido incompleto y conservación/reinicio de sesión quedan para bloques separados.
