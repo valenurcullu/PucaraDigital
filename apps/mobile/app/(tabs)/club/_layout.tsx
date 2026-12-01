@@ -23,6 +23,7 @@ export default function MemberStack() {
         name="index"
         options={{ headerShown: false, title: 'Club' }}
       />
+      <Stack.Screen name="quinchos" options={{ title: 'Quinchos' }} />
       <Stack.Screen name="padel" options={{ title: 'Pádel' }} />
       <Stack.Screen name="reservas" options={{ title: 'Reservas' }} />
       <Stack.Screen name="gimnasio" options={{ title: 'Gimnasio' }} />

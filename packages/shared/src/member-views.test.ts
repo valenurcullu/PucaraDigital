@@ -43,6 +43,6 @@ describe('vistas familiares de demostración', () => {
     expect(child.firstName).toBe('Tomás');
     expect(benefit.percentage).toBe(50);
     expect(child.administrativeStatus).toBe('Activo');
-    expect(data.account.amountDueMinor).toBe(0);
+    expect(data.account.amountDueMinor).toBe(11600000);
   });
 });

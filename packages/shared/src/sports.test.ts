@@ -8,7 +8,11 @@ import {
   type MemberExperience,
   type SportsIntent,
 } from './index';
-const fixture = () => createDemoExperience('2026-11-27');
+// Session mutation tests start without pre-existing history; seeded history has its own integration coverage.
+const fixture = (): MemberExperience => {
+  const data = createDemoExperience('2026-11-27');
+  return { ...data, sports: { ...data.sports, workouts: [] } };
+};
 const apply = (data: MemberExperience, intent: SportsIntent) => {
   const next = previewSports(data, intent);
   expect(next).toBeDefined();

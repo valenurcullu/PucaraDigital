@@ -16,3 +16,6 @@ export { createDemoPadelReader } from './demo-padel-availability';
 export * from './member-views';
 export * from './sports';
 export * from './fixture';
+export * from './demo-quinchos';
+export * from './demo-account';
+export * from './demo-community';

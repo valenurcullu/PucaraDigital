@@ -1,3 +1,4 @@
+import { QuinchoReservationDetail } from '../../features/quinchos/quinchos-screen';
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import {
   Action,
@@ -43,6 +44,10 @@ export default function ReservationScreen() {
                 params: { manage: reservation.id },
               }}
             />
+          );
+        if (reservation.resource === 'quincho')
+          return (
+            <QuinchoReservationDetail data={data} reservation={reservation} />
           );
         return (
           <>

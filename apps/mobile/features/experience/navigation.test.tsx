@@ -1,3 +1,17 @@
+import {
+  QuinchoContent,
+  QuinchoReservationDetail,
+} from '../quinchos/quinchos-screen';
+import {
+  Benefits,
+  BenefitDetail,
+  Events,
+  EventDetail,
+  Buffet,
+  CommunityNoticeList,
+  NoticeDetail,
+} from '../community/community-ui';
+import { FeeDetail, ReceiptDetail } from '../account/fee-detail';
 import { FixtureContent } from '../fixture/fixture-screen';
 import { GymContent, HistoryContent } from '../sports/gym-screen';
 import { ActivityContent } from '../sports/activity-screen';
@@ -12,7 +26,7 @@ import React, { type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Slot } from '@radix-ui/react-slot';
 import { beforeEach, describe, it, expect, vi } from 'vitest';
-import { createDemoExperience } from '@pucara/shared';
+import { createDemoExperience, previewAccount } from '@pucara/shared';
 import Fixture from '../../app/fixture';
 import Home from '../../app/(tabs)/(inicio)/index';
 import Club from '../../app/(tabs)/club';
@@ -185,10 +199,10 @@ describe('recorridos renderizados con las pantallas y el Slot de enlaces', () =>
     });
     render(Home);
     const news = [...harness.controls.keys()].find((k) =>
-      k.includes('Un club para compartir'),
+      k.includes('Una jornada de rugby y hockey'),
     )!;
     follow(news, '/novedades/[id]', 'jornada-familia');
-    expect(render(Notice)).toContain('Un club para compartir');
+    expect(render(Notice)).toContain('Una jornada de rugby y hockey');
     render(ReservationsPage);
     harness.controls.get('Gestionar Pádel 18:30')?.press?.();
     expect(harness.navigate).toHaveBeenLastCalledWith({
@@ -372,7 +386,7 @@ describe('Carnet y Cuenta familiares', () => {
     const html = render(Cuenta);
     for (const label of [
       'Martín Ferreyra',
-      'Al día',
+      'Con cuota vencida',
       'Grupo familiar',
       'Sofía Ferreyra',
       'Tomás Ferreyra',
@@ -454,7 +468,7 @@ describe('destinos de gimnasio y actividades', () => {
     expect(html).toContain('Semana 3');
     expect(html).toContain('Sentadilla trasera');
     expect(harness.controls.has('Empezar entrenamiento')).toBe(true);
-    harness.controls.get('Historial de entrenamientos · 0')?.press?.();
+    harness.controls.get('Historial de entrenamientos · 2')?.press?.();
     expect(harness.navigate).toHaveBeenLastCalledWith({
       pathname: '/club/historial',
       params: { person: demo.member.id },
@@ -546,5 +560,121 @@ describe('presentación del fixture único', () => {
     expect(
       renderToStaticMarkup(<FixtureContent data={{ ...demo, matches: [] }} />),
     ).toContain('Sin partidos publicados para esta jornada');
+  });
+});
+describe('demo comercial completa', () => {
+  it('Quinchos expone selector y solicitudes pendientes, aprobadas y rechazadas', () => {
+    const html = renderToStaticMarkup(<QuinchoContent data={demo} />);
+    for (const value of [
+      'Elegí el día',
+      'Elegí el quincho',
+      'Elegí el horario',
+      'Quincho 1',
+      'Quincho 2',
+      'Pendiente de aprobación',
+      'Aprobada',
+      'Rechazada',
+    ])
+      expect(html).toContain(value);
+    expect(harness.controls.has('Elegir Mediodía')).toBe(true);
+    expect(harness.controls.has('Elegir Noche')).toBe(true);
+  });
+  it('el detalle pendiente permite cancelar y el rechazo no ofrece acciones inválidas', () => {
+    const pending = demo.reservations.find((r) => r.id === 'quincho-demo')!;
+    expect(
+      renderToStaticMarkup(
+        <QuinchoReservationDetail data={demo} reservation={pending} />,
+      ),
+    ).toContain('Cancelar solicitud');
+    harness.controls.clear();
+    const rejected = demo.reservations.find(
+      (r) => r.id === 'quincho-rechazado',
+    )!;
+    const html = renderToStaticMarkup(
+      <QuinchoReservationDetail data={demo} reservation={rejected} />,
+    );
+    expect(html).toContain('Rechazada');
+    expect(harness.controls.has('Cancelar solicitud')).toBe(false);
+  });
+  it('noticias completas muestran fecha y el evento social comparte un detalle válido', () => {
+    expect(renderToStaticMarkup(<CommunityNoticeList data={demo} />)).toContain(
+      'Una jornada de rugby y hockey',
+    );
+    const html = renderToStaticMarkup(
+      <NoticeDetail data={demo} id="encuentro-social" />,
+    );
+    expect(html).toContain('Una tarde para encontrarnos');
+    expect(html).toContain('No es un anuncio oficial');
+    harness.controls.get('Ver detalle del evento')?.press?.();
+    expect(harness.navigate).toHaveBeenLastCalledWith({
+      pathname: '/detalles/[kind]/[id]',
+      params: { kind: 'evento', id: 'tarde-club' },
+    });
+  });
+  it('beneficios navegan a condiciones y vigencia de comercios ficticios', () => {
+    const html = renderToStaticMarkup(<Benefits data={demo} />);
+    expect(html).toContain('Sin convenios reales');
+    for (const b of demo.community.benefits) expect(html).toContain(b.merchant);
+    const detail = renderToStaticMarkup(
+      <BenefitDetail data={demo} id="horizonte" />,
+    );
+    expect(detail).toContain('Condiciones');
+    expect(detail).toContain('Vigencia');
+    expect(detail).toContain('Comercio ficticio');
+    harness.controls.get('Ver beneficio de Tienda Horizonte Demo')?.press?.();
+    expect(harness.navigate).toHaveBeenLastCalledWith({
+      pathname: '/detalles/[kind]/[id]',
+      params: { kind: 'beneficio', id: 'horizonte' },
+    });
+  });
+  it('cuotas y recibos reflejan un pago simulado, con aviso fiscal y sin volver a cobrar', () => {
+    const initial = renderToStaticMarkup(
+      <FeeDetail data={demo} id="cuota-vencida" />,
+    );
+    expect(initial).toContain('Vencida');
+    expect(initial).toContain('Simular pago de cuota');
+    const paid = previewAccount(demo, {
+      action: 'fee-pay-demo',
+      dueId: 'cuota-vencida',
+      receiptId: 'test-receipt',
+    })!;
+    const detail = renderToStaticMarkup(
+      <FeeDetail data={paid} id="cuota-vencida" />,
+    );
+    expect(detail).toContain('Pagada');
+    expect(detail).not.toContain('Simular pago de cuota');
+    expect(detail).toContain('Ver comprobante ilustrativo');
+    const receipt = renderToStaticMarkup(
+      <ReceiptDetail data={paid} id="test-receipt" />,
+    );
+    expect(receipt).toContain('SIN VALIDEZ FISCAL');
+    expect(receipt).toContain('No acredita un pago real');
+  });
+  it('eventos y buffet tienen contenido completo sin inscripciones, pedidos ni contactos reales', () => {
+    const events = renderToStaticMarkup(<Events data={demo} />);
+    expect(events).toContain('Tarde de encuentro en el club');
+    const detail = renderToStaticMarkup(
+      <EventDetail data={demo} id="tarde-club" />,
+    );
+    expect(detail).toContain('Sin inscripción');
+    const buffet = renderToStaticMarkup(<Buffet data={demo} />);
+    for (const value of [
+      'Horarios de ejemplo',
+      'Menú ilustrativo',
+      'Servicios',
+      'no accionable',
+      'Sin pedidos ni pagos',
+    ])
+      expect(buffet).toContain(value);
+  });
+  it('el historial está disponible desde el inicio y pertenece al titular', () => {
+    const html = renderToStaticMarkup(
+      <HistoryContent data={demo} person={demo.member.id} />,
+    );
+    expect(html).toContain('Día A');
+    expect(html).toContain('Día B');
+    expect(
+      renderToStaticMarkup(<HistoryContent data={demo} person="sofia-demo" />),
+    ).toContain('Todavía no hay entrenamientos guardados');
   });
 });

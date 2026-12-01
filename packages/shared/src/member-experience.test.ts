@@ -18,14 +18,18 @@ describe('member read model', () => {
     const snapshot = { ...data, scheduledEvents: [] };
     expect(selectPersonalEvents(snapshot).map((e) => e.id)).toEqual([
       'reservation-padel-demo',
-      ...Array.from({ length: 8 }, (_, i) => 'funcional-' + (i + 1)),
+      'funcional-1',
+      'funcional-2',
+      'funcional-3',
+      'reservation-quincho-aprobado',
+      ...Array.from({ length: 5 }, (_, i) => 'funcional-' + (i + 4)),
     ]);
     expect(
       selectPersonalEvents({
         ...snapshot,
         activities: data.activities.map((a) => ({ ...a, enrollment: 'none' })),
       }),
-    ).toHaveLength(1);
+    ).toHaveLength(2);
     expect(
       selectPersonalEvents({
         ...snapshot,
@@ -34,7 +38,7 @@ describe('member read model', () => {
           participantId: 'another-member',
         })),
       }),
-    ).toHaveLength(1);
+    ).toHaveLength(2);
     expect(selectPersonalEvents(data, '2027-01-01T00:00:00Z')).toEqual([]);
     expect(
       selectPersonalEvents({ ...snapshot, reservations: [], activities: [] }),

@@ -1,3 +1,8 @@
+import { QuinchoRequests, QuinchoStatus } from '../quinchos/quinchos-screen';
+import {
+  activeMemberReservations,
+  reservationStatusLabel,
+} from '@pucara/shared';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { type MemberExperience, type MemberReservation } from '@pucara/shared';
@@ -16,7 +21,7 @@ import {
 } from '../../components/handoff-ui';
 import { MemberStage } from '../experience/member-stage';
 import { ResourceTile } from '../experience/approved-dashboard';
-import { formatTime, targetHref } from '../experience/navigation';
+import { formatTime, formatDate, targetHref } from '../experience/navigation';
 export function CreditInfo({ count }: { count: number }) {
   const [open, show] = useState(false);
   return (
@@ -93,7 +98,14 @@ export function ReservationRows({
           return (
             <Tap
               key={r.id}
-              label={'Gestionar ' + r.title + ' ' + formatTime(r.startsAt)}
+              label={
+                r.resource === 'quincho'
+                  ? 'Ver solicitud de ' +
+                    r.title +
+                    ' del ' +
+                    formatDate(r.startsAt)
+                  : 'Gestionar ' + r.title + ' ' + formatTime(r.startsAt)
+              }
               {...(manage ? { onPress: () => manage(r.id) } : { href: link })}
               style={[layout.card, layout.row]}
             >
@@ -113,12 +125,17 @@ export function ReservationRows({
                         : 'Pago simulado'
                       : r.location}
                 </Label>
+                {!manage && r.resource === 'quincho' && (
+                  <QuinchoStatus reservation={r} />
+                )}
               </View>
               {manage ? (
                 <Pill tone="blue">Gestionar</Pill>
+              ) : r.resource === 'quincho' ? (
+                <AppIcon name="chevron" size={18} />
               ) : (
                 <Pill tone={r.status === 'pending' ? 'warning' : 'success'}>
-                  {r.status === 'pending' ? 'Pendiente' : 'Confirmada'}
+                  {reservationStatusLabel(r)}
                 </Pill>
               )}
             </Tap>
@@ -136,13 +153,7 @@ export function ReservationRows({
   );
 }
 export function activeRows(data: MemberExperience) {
-  return data.reservations
-    .filter(
-      (r) =>
-        r.status !== 'cancelled' &&
-        Date.parse(r.endsAt) > Date.parse(data.referenceInstant),
-    )
-    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+  return activeMemberReservations(data);
 }
 export function ReservationsPage() {
   return (
@@ -159,6 +170,7 @@ export function ReservationsPage() {
             <CreditInfo count={data.padel.availableCredits} />
           </View>
           <ReservationRows rows={activeRows(data)} />
+          <QuinchoRequests data={data} historyOnly />
         </ScrollView>
       )}
     </MemberStage>

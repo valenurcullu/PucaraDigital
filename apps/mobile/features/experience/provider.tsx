@@ -11,6 +11,10 @@ import {
 import {
   createDemoExperienceReader,
   previewSports,
+  previewQuincho,
+  previewAccount,
+  type QuinchoIntent,
+  type AccountIntent,
   type SportsIntent,
   type MemberExperience,
 } from '@pucara/shared';
@@ -24,7 +28,7 @@ interface ExperienceContextValue {
   state: LoadState;
   reload: () => void;
   preview: (
-    intent: DemoPadelIntent | SportsIntent,
+    intent: DemoPadelIntent | SportsIntent | QuinchoIntent | AccountIntent,
     expected: MemberExperience,
   ) => boolean;
 }
@@ -34,14 +38,22 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<LoadState>({ status: 'loading' });
   const snapshot = useRef<MemberExperience | null>(null);
   const preview = useCallback(
-    (intent: DemoPadelIntent | SportsIntent, expected: MemberExperience) => {
+    (
+      intent: DemoPadelIntent | SportsIntent | QuinchoIntent | AccountIntent,
+      expected: MemberExperience,
+    ) => {
       if (snapshot.current !== expected) return false;
       const next =
         intent.action === 'book' ||
         intent.action === 'move' ||
         intent.action === 'cancel'
           ? previewPadel(expected, intent)
-          : previewSports(expected, intent);
+          : intent.action === 'quincho-request' ||
+              intent.action === 'quincho-cancel'
+            ? previewQuincho(expected, intent)
+            : intent.action === 'fee-pay-demo'
+              ? previewAccount(expected, intent)
+              : previewSports(expected, intent);
       if (!next) return false;
       snapshot.current = next;
       setState({ status: 'ready', data: next });

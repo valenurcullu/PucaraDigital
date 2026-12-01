@@ -27,6 +27,7 @@ export default function MemberStack() {
           title: 'Inicio',
         }}
       />
+      <Stack.Screen name="quinchos" options={{ title: 'Quinchos' }} />
       <Stack.Screen name="turnos" options={{ title: 'Pádel' }} />
     </Stack>
   );

@@ -181,6 +181,16 @@ export function WeekCalendar({
               />
               <View style={[layout.grow, { minWidth: 76, gap: 3 }]}>
                 <Label role="card">{e.title}</Label>
+                {clubDay(new Date(e.startsAt)) < day && (
+                  <Label role="label" ink={color.secondaryText}>
+                    Comenzó el día anterior
+                  </Label>
+                )}
+                {clubDay(new Date(Date.parse(e.endsAt) - 1)) > day && (
+                  <Label role="label" ink={color.secondaryText}>
+                    Finaliza al día siguiente
+                  </Label>
+                )}
                 <View style={[layout.row, { gap: 3 }]}>
                   <AppIcon
                     name="location"

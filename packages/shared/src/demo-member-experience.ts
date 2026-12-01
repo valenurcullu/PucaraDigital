@@ -1,3 +1,6 @@
+import { createDemoQuinchos } from './demo-quinchos';
+import { createDemoAccount } from './demo-account';
+import { createDemoCommunity } from './demo-community';
 import { createDemoFixture } from './demo-fixture';
 import { createDemoSports } from './demo-sports';
 import { requireDemoMode } from './services';
@@ -38,19 +41,10 @@ export function createDemoExperience(
     time +
     ':00-03:00';
   const validThrough = day.slice(0, 4) + '-12-31';
-  const monthDate = (monthOffset: number, number: number) =>
-    new Date(
-      Date.UTC(
-        Number(day.slice(0, 4)),
-        Number(day.slice(5, 7)) - 1 + monthOffset,
-        number,
-      ),
-    )
-      .toISOString()
-      .slice(0, 10);
   return {
     mode: 'demo',
-    sports: createDemoSports(),
+    sports: createDemoSports(day),
+    quinchos: createDemoQuinchos(day),
     referenceInstant: when(0, '00:00'),
     member: {
       id: 'member-demo',
@@ -78,7 +72,11 @@ export function createDemoExperience(
         title: 'Quinchos',
         summary: 'Un lugar para compartir en el club.',
       },
-      { id: 'rugby', title: 'Rugby', summary: 'Fixture, resultados y videos.' },
+      {
+        id: 'rugby',
+        title: 'Rugby',
+        summary: 'Fixture y resultados por jornada.',
+      },
       {
         id: 'hockey',
         title: 'Hockey',
@@ -87,7 +85,7 @@ export function createDemoExperience(
       {
         id: 'gimnasio',
         title: 'Gimnasio',
-        summary: 'Rutinas, cargas y progreso.',
+        summary: 'Rutinas y registro de entrenamientos.',
       },
       {
         id: 'yoga',
@@ -143,22 +141,7 @@ export function createDemoExperience(
       },
     ],
     ...createDemoFixture(day),
-    notices: [
-      {
-        id: 'jornada-familia',
-        category: 'Novedad',
-        title: 'Un club para compartir',
-        summary: 'Deporte y encuentros para toda la familia.',
-        body: 'Esta comunicación es ficticia. En un próximo bloque, el equipo del club podrá publicar las novedades desde el panel administrativo.',
-      },
-      {
-        id: 'comunicado-club',
-        category: 'Comunicación',
-        title: 'Siempre cerca del club',
-        summary: 'Encontrá acá los avisos importantes.',
-        body: 'Ejemplo de comunicado institucional. Fechas, sedes y condiciones se publicarán con información oficial del club; este contenido no anuncia un evento real.',
-      },
-    ],
+    ...createDemoCommunity(day),
     reservations: [
       {
         id: 'padel-demo',
@@ -173,11 +156,32 @@ export function createDemoExperience(
       {
         id: 'quincho-demo',
         resource: 'quincho',
-        title: 'Quincho familiar',
+        title: 'Quincho 1',
+        quinchoId: 'quincho-1',
         startsAt: when(3, '12:00'),
-        endsAt: when(3, '16:00'),
-        location: 'Quincho · ejemplo',
+        endsAt: when(3, '17:00'),
+        location: 'Quincho 1 · sede de ejemplo',
         status: 'pending',
+      },
+      {
+        id: 'quincho-aprobado',
+        resource: 'quincho',
+        quinchoId: 'quincho-2',
+        title: 'Quincho 2',
+        startsAt: when(9, '20:00'),
+        endsAt: when(10, '01:00'),
+        location: 'Quincho 2 · sede de ejemplo',
+        status: 'confirmed',
+      },
+      {
+        id: 'quincho-rechazado',
+        resource: 'quincho',
+        quinchoId: 'quincho-1',
+        title: 'Quincho 1',
+        startsAt: when(5, '12:00'),
+        endsAt: when(5, '17:00'),
+        location: 'Quincho 1 · sede de ejemplo',
+        status: 'rejected',
       },
     ],
     activities: [
@@ -240,36 +244,7 @@ export function createDemoExperience(
       currency: 'ARS',
       availableCredits: 1,
     },
-    account: {
-      status: 'Al día',
-      scholarships: [
-        { memberId: 'tomas-demo', name: 'Beca deportiva', percentage: 50 },
-      ],
-      dues: [
-        {
-          period: monthDate(1, 1),
-          dueOn: monthDate(1, 10),
-          amountMinor: 5800000,
-        },
-        {
-          period: monthDate(0, 1),
-          dueOn: monthDate(0, 10),
-          amountMinor: 5800000,
-          payment: {
-            date: monthDate(0, Math.min(5, Number(day.slice(-2)))),
-            method: 'Débito',
-          },
-        },
-        {
-          period: monthDate(-1, 1),
-          dueOn: monthDate(-1, 10),
-          amountMinor: 5800000,
-          payment: { date: monthDate(-1, 6), method: 'Débito' },
-        },
-      ],
-      amountDueMinor: 0,
-      currency: 'ARS',
-    },
+    account: createDemoAccount(day),
     family: [
       {
         id: 'sofia-demo',

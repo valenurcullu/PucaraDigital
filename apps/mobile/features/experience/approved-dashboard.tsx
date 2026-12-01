@@ -1,6 +1,8 @@
+import { CommunityNoticeList } from '../community/community-ui';
 import { ScrollView, View } from 'react-native';
 import {
   selectFirstTeamMatches,
+  activeMemberReservations,
   selectPersonalEvents,
   type MemberExperience,
   type ModuleId,
@@ -190,7 +192,7 @@ function Hero({ data }: { data: MemberExperience }) {
           (id, i) => (
             <Tap
               key={id}
-              href={moduleHref(id)}
+              href={id === 'quinchos' ? '/quinchos' : moduleHref(id)}
               label={modulePresentation[id].action}
               style={{
                 alignItems: 'center',
@@ -226,7 +228,9 @@ export function HomePage() {
           <View style={layout.page}>
             <Group title="Próximo para vos" action="Agenda" href="/agenda">
               <View style={{ gap: 8 }}>
-                {selectPersonalEvents(data)
+                {selectPersonalEvents(data, data.referenceInstant, {
+                  pendingQuinchos: true,
+                })
                   .slice(0, 3)
                   .map((e) => (
                     <View key={e.id}>
@@ -258,10 +262,18 @@ export function HomePage() {
                           </Label>
                         </View>
                         <Pill
-                          tone={e.kind === 'reservation' ? 'success' : 'blue'}
+                          tone={
+                            e.status === 'pending'
+                              ? 'warning'
+                              : e.kind === 'reservation'
+                                ? 'success'
+                                : 'blue'
+                          }
                         >
                           {e.kind === 'reservation'
-                            ? 'Confirmada'
+                            ? e.status === 'pending'
+                              ? 'Pendiente'
+                              : 'Confirmada'
                             : e.kind === 'activity'
                               ? 'Clase'
                               : 'Deporte'}
@@ -269,9 +281,9 @@ export function HomePage() {
                       </Tap>
                     </View>
                   ))}
-                {!selectPersonalEvents(data).length && (
-                  <Label>Sin próximos eventos</Label>
-                )}
+                {!selectPersonalEvents(data, data.referenceInstant, {
+                  pendingQuinchos: true,
+                }).length && <Label>Sin próximos eventos</Label>}
               </View>
             </Group>
             <Group title="Primera" action="Ver fixture" href="/fixture">
@@ -315,50 +327,7 @@ export function HomePage() {
               action="Ver todas"
               href={moduleHref('novedades')}
             >
-              {data.notices.slice(0, 3).map((n, i) => (
-                <Tap
-                  key={n.id}
-                  label={n.title}
-                  href={targetHref({ kind: 'notice', id: n.id })}
-                  style={[layout.card, layout.row, { padding: 10 }]}
-                >
-                  <View
-                    style={{
-                      width: 64,
-                      height: 64,
-                      borderRadius: 12,
-                      overflow: 'hidden',
-                      backgroundColor:
-                        i % 2 ? color.navySoft : color.actionSoft,
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                    }}
-                  >
-                    {[0, 1, 2, 3, 4].map((j) => (
-                      <View
-                        key={j}
-                        style={{
-                          position: 'absolute',
-                          left: j * 18 - 18,
-                          width: 6,
-                          height: 110,
-                          transform: [{ rotate: '32deg' }],
-                          backgroundColor: i % 2 ? '#D0DBE7' : '#EED2D7',
-                        }}
-                      />
-                    ))}
-                  </View>
-                  <View style={layout.grow}>
-                    <Label role="label" ink={color.action}>
-                      {n.category.toUpperCase()}
-                    </Label>
-                    <Label role="card">{n.title}</Label>
-                    <Label role="meta" ink={color.secondaryText}>
-                      {n.summary}
-                    </Label>
-                  </View>
-                </Tap>
-              ))}
+              <CommunityNoticeList data={data} limit={3} />
             </Group>
           </View>
         </ScrollView>
@@ -404,10 +373,7 @@ export function ClubPage() {
   return (
     <MemberStage root>
       {(data) => {
-        const reservations = data.reservations
-          .filter((r) => r.status !== 'cancelled')
-          .slice()
-          .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+        const reservations = activeMemberReservations(data);
         const next = reservations[0];
         return (
           <ScrollView

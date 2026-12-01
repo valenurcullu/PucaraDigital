@@ -1,4 +1,6 @@
-import { visibleScholarships } from '@pucara/shared';
+import { visibleScholarships, dueState } from '@pucara/shared';
+import { detailHref } from '../community/navigation';
+import { contentDate } from '../community/community-ui';
 import { View } from 'react-native';
 import type { Href } from 'expo-router';
 import type { MemberExperience, MemberIdentity } from '@pucara/shared';
@@ -121,7 +123,10 @@ export function Balance({
   detail?: boolean;
 }) {
   const account = data.account,
-    next = account.dues.find((d) => !d.payment);
+    next = account.dues
+      .filter((d) => !d.payment)
+      .slice()
+      .sort((a, b) => a.dueOn.localeCompare(b.dueOn))[0];
   const ink = detail ? 'white' : color.text;
   const sub = detail ? color.onDarkMuted : color.secondaryText;
   const content = (
@@ -148,7 +153,9 @@ export function Balance({
       <View style={layout.between}>
         <Label role="meta" ink={sub}>
           {next
-            ? 'Próxima cuota · vence ' + brief(next.dueOn)
+            ? (dueState(next, data.referenceInstant.slice(0, 10)) === 'overdue'
+                ? 'Cuota vencida · venció '
+                : 'Próxima cuota · vence ') + brief(next.dueOn)
             : 'Sin cuotas próximas'}
         </Label>
         {!detail && <Pill tone="accent">Ver movimientos ›</Pill>}
@@ -195,17 +202,33 @@ export function Scholarships({ data }: { data: MemberExperience }) {
   );
 }
 export function Ledger({ data }: { data: MemberExperience }) {
+  const day = data.referenceInstant.slice(0, 10);
+  const movements = data.account.movements
+    .slice()
+    .sort((a, b) => b.on.localeCompare(a.on) || a.id.localeCompare(b.id));
   return (
     <>
       <Balance data={data} detail />
       <View style={layout.group}>
         <Label role="section">Cuotas</Label>
-        <View style={[layout.card, layout.group]}>
-          {data.account.dues.map((d, i) => (
-            <View key={d.period}>
-              {i > 0 && <View style={layout.line} />}
-              <View style={[layout.row, { paddingVertical: 8 }]}>
-                <View style={layout.grow}>
+        <View style={[layout.card, { paddingVertical: 0 }]}>
+          {data.account.dues.map((d, i) => {
+            const state = dueState(d, day);
+            return (
+              <Tap
+                key={d.id}
+                label={'Ver cuota de ' + monthLabel(d.period)}
+                href={detailHref('cuota', d.id)}
+                style={[
+                  layout.row,
+                  {
+                    paddingVertical: 14,
+                    borderTopWidth: i ? 1 : 0,
+                    borderColor: color.hairline,
+                  },
+                ]}
+              >
+                <View style={[layout.grow, { gap: 4 }]}>
                   <Label role="card" style={{ textTransform: 'capitalize' }}>
                     {monthLabel(d.period)}
                   </Label>
@@ -217,18 +240,68 @@ export function Ledger({ data }: { data: MemberExperience }) {
                         d.payment.method
                       : 'Vence ' + brief(d.dueOn)}
                   </Label>
-                </View>
-                <View style={{ alignItems: 'flex-end', gap: 3 }}>
-                  <Label role="smallNumber">{formatMoney(d.amountMinor)}</Label>
-                  <Label
-                    role="label"
-                    ink={d.payment ? color.success : color.warning}
-                  >
-                    {d.payment ? 'Pagada' : 'A pagar'}
+                  <Label role="label" ink={color.action}>
+                    Ver detalle ›
                   </Label>
                 </View>
+                <View style={{ alignItems: 'flex-end', gap: 4 }}>
+                  <Label role="smallNumber">{formatMoney(d.amountMinor)}</Label>
+                  <Pill
+                    tone={
+                      state === 'paid'
+                        ? 'success'
+                        : state === 'overdue'
+                          ? 'accent'
+                          : 'warning'
+                    }
+                  >
+                    {state === 'paid'
+                      ? 'Pagada'
+                      : state === 'overdue'
+                        ? 'Vencida'
+                        : 'A pagar'}
+                  </Pill>
+                </View>
+              </Tap>
+            );
+          })}
+        </View>
+      </View>
+      <View style={layout.group}>
+        <Label role="section">Movimientos</Label>
+        <View style={[layout.card, { paddingVertical: 0 }]}>
+          {movements.map((m, i) => (
+            <Tap
+              key={m.id}
+              label={m.description + ' del ' + contentDate(m.on)}
+              href={detailHref(
+                m.receiptId ? 'comprobante' : 'cuota',
+                m.receiptId ?? m.dueId,
+              )}
+              style={[
+                layout.row,
+                {
+                  paddingVertical: 14,
+                  borderTopWidth: i ? 1 : 0,
+                  borderColor: color.hairline,
+                },
+              ]}
+            >
+              <View style={[layout.grow, { gap: 3 }]}>
+                <Label role="meta">{m.description}</Label>
+                <Label role="label" ink={color.secondaryText}>
+                  {contentDate(m.on)}
+                </Label>
               </View>
-            </View>
+              <Label
+                role="smallNumber"
+                ink={m.kind === 'payment' ? color.success : color.text}
+              >
+                {m.kind === 'payment' ? '−' : '+'}
+                {formatMoney(m.amountMinor)}
+              </Label>
+              <AppIcon name="chevron" size={14} />
+            </Tap>
           ))}
         </View>
       </View>

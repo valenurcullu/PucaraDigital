@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { createDemoExperience, offsetClubDay } from '@pucara/shared';
+import {
+  createDemoExperience,
+  offsetClubDay,
+  previewQuincho,
+} from '@pucara/shared';
 import { calendarMonth, personalWeek, weekOf } from './calendar';
 describe('calendario del socio', () => {
   const data = createDemoExperience('2026-12-31');
@@ -57,4 +61,22 @@ describe('calendario del socio', () => {
     });
     expect(week.get('2027-01-02')).not.toContainEqual(event);
   });
+});
+it('la reserva nocturna de quincho ocupa ambos días y una cancelación la retira de ambos', () => {
+  const data = createDemoExperience('2026-12-31');
+  const days = weekOf('2027-01-09'),
+    week = personalWeek(data, days);
+  for (const day of ['2027-01-09', '2027-01-10'])
+    expect(week.get(day)?.some((e) => e.target.id === 'quincho-aprobado')).toBe(
+      true,
+    );
+  const cancelled = previewQuincho(data, {
+    action: 'quincho-cancel',
+    id: 'quincho-aprobado',
+  })!;
+  const next = personalWeek(cancelled, days);
+  for (const day of ['2027-01-09', '2027-01-10'])
+    expect(next.get(day)?.some((e) => e.target.id === 'quincho-aprobado')).toBe(
+      false,
+    );
 });

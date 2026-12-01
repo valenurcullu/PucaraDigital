@@ -1,3 +1,6 @@
+import type { DemoQuinchos } from './demo-quinchos';
+import type { DemoAccount } from './demo-account';
+import type { DemoCommunity, CommunityArt } from './demo-community';
 import { activityClasses, type SportsState } from './sports';
 import { featuredMatches, type FixtureCatalog } from './fixture';
 export type ModuleId =
@@ -45,6 +48,9 @@ export interface ClubMatch {
   readonly location: string;
 }
 export interface ClubNotice {
+  readonly publishedAt: string;
+  readonly art: CommunityArt;
+  readonly eventId?: string;
   readonly id: string;
   readonly category: string;
   readonly title: string;
@@ -54,12 +60,13 @@ export interface ClubNotice {
 export interface MemberReservation {
   readonly id: string;
   readonly resource: 'padel' | 'quincho';
+  readonly quinchoId?: string;
   readonly demoPayment?: 'credit' | 'pay';
   readonly title: string;
   readonly startsAt: string;
   readonly endsAt: string;
   readonly location: string;
-  readonly status: 'confirmed' | 'pending' | 'cancelled';
+  readonly status: 'confirmed' | 'pending' | 'cancelled' | 'rejected';
 }
 export interface ActivitySession {
   readonly id: string;
@@ -121,6 +128,8 @@ export interface MemberExperience {
   readonly matches: readonly ClubMatch[];
   readonly fixture: FixtureCatalog;
   readonly notices: readonly ClubNotice[];
+  readonly community: DemoCommunity;
+  readonly quinchos: DemoQuinchos;
   readonly reservations: readonly MemberReservation[];
   readonly activities: readonly MemberActivity[];
   readonly scheduledEvents: readonly PersonalEvent[];
@@ -130,22 +139,7 @@ export interface MemberExperience {
     readonly currency: 'ARS';
     readonly availableCredits: number;
   };
-  readonly account: {
-    readonly status: string;
-    readonly scholarships: readonly {
-      memberId: string;
-      name: string;
-      percentage: number;
-    }[];
-    readonly dues: readonly {
-      period: string;
-      amountMinor: number;
-      dueOn: string;
-      payment?: { date: string; method: string };
-    }[];
-    readonly amountDueMinor: number;
-    readonly currency: 'ARS';
-  };
+  readonly account: DemoAccount;
   readonly family: readonly FamilyMember[];
 }
 export interface MemberExperienceReader {
@@ -167,7 +161,7 @@ export function selectPersonalEvents(
     .map((r) => ({
       id: 'reservation-' + r.id,
       kind: 'reservation',
-      status: r.status,
+      status: r.status === 'pending' ? 'pending' : 'confirmed',
       title: r.title,
       startsAt: r.startsAt,
       endsAt: r.endsAt,

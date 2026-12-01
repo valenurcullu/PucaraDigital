@@ -1,6 +1,7 @@
+import { offsetClubDay } from './padel-availability';
 import type { SportsState } from './sports';
-export function createDemoSports(): SportsState {
-  return {
+export function createDemoSports(day: string): SportsState {
+  const sports: SportsState = {
     enrollments: [],
     workouts: [],
     routines: [
@@ -9,7 +10,7 @@ export function createDemoSports(): SportsState {
         personId: 'member-demo',
         title: 'Semana 3 · Fuerza',
         coach: 'Prof. Diego Ramos',
-        frequency: '3 días por semana',
+        frequency: '2 días por semana',
         days: [
           {
             id: 'A',
@@ -75,5 +76,30 @@ export function createDemoSports(): SportsState {
         ],
       },
     ],
+  };
+  const routine = sports.routines[0]!;
+  return {
+    ...sports,
+    workouts: routine.days.map((training, index) => ({
+      id: 'workout-history-' + training.id,
+      personId: routine.personId,
+      routineId: routine.id,
+      dayId: training.id,
+      startedAt: offsetClubDay(day, index === 0 ? -7 : -4) + 'T18:00:00-03:00',
+      finishedAt: offsetClubDay(day, index === 0 ? -7 : -4) + 'T19:00:00-03:00',
+      trackWeights: true,
+      nextSetId: 1,
+      exercises: training.exercises.map((e) => ({
+        id: e.id,
+        sets: Array.from({ length: e.sets }, (_, i) => ({
+          id: e.id + '-history-' + i,
+          kg: String(e.previousKg),
+          reps: String(e.reps),
+          kgRecorded: true,
+          repsRecorded: true,
+          done: true,
+        })),
+      })),
+    })),
   };
 }

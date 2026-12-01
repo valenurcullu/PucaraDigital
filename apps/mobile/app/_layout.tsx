@@ -43,6 +43,10 @@ export default function RootLayout() {
               headerBackButtonDisplayMode: 'minimal',
             }}
           />
+          <Stack.Screen
+            name="detalles/[kind]/[id]"
+            options={{ title: 'Detalle' }}
+          />
           <Stack.Screen name="modulos/[id]" options={{ title: 'Club' }} />
           <Stack.Screen name="partidos/[id]" options={{ title: 'Partido' }} />
           <Stack.Screen
