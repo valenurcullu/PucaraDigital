@@ -141,3 +141,15 @@ La versión instalada del fallback web de NativeTabs dibuja un menú de texto su
 Se reutilizan los Material Symbols de expo-symbols proporcionando la variante web del nombre. No se agregan dependencias. La plantilla pública index.html conserva la exportación SPA existente y configura idioma español, viewport-fit=cover, altura dinámica y foco visible. El aviso demo y el botón de regreso web son presentación de plataforma. No se cambian permisos, reservas, créditos, pagos ni datos demo.
 
 La exportación y pruebas de navegador no sustituyen la aceptación física en iPhone y Android. Publicación HTTPS, contenido incompleto y conservación/reinicio de sesión quedan para bloques separados.
+
+## ADR-025 — Cierre comercial con operaciones de sesión explícitas (2026-12-01)
+
+La autorización del usuario amplía la demo con solicitudes/cancelación de quinchos y pagos simulados de cuotas. Las operaciones son funciones locales puras sobre MemberExperience y se publican mediante el proveedor de sesión con control de snapshot, igual que las interacciones demo existentes. Se denominan demo y no reemplazan ningún comando de producción.
+
+Quinchos usa un catálogo ficticio central de espacios y franjas. Las solicitudes nuevas quedan pendientes, las activas del titular no se superponen y cancelar libera la franja sin créditos ni pagos. Aprobada/Rechazada son ejemplos precargados, sin panel de gestión ni políticas comerciales definitivas.
+
+Cuotas, movimientos y comprobantes se modelan separados. Un pago simulado de una cuota abierta genera una única referencia ilustrativa y movimiento y recalcula saldo/estado; no incorpora cuentas bancarias ni proveedor. El saldo incluye futuras y vencidas sin pagar. Los documentos no tienen validez fiscal ni acreditan pagos.
+
+Noticias, beneficios, eventos y buffet se centralizan en un catálogo ficticio. Los eventos públicos no son compromisos personales. La rutina y el historial inicial mantienen dos días y las mismas identidades demo.
+
+No se modifica PostgreSQL ni Supabase. Estado en memoria, reinicio/persistencia, aprobación real y pago productivo se mantienen separados de este alcance.

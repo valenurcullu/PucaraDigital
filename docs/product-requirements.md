@@ -81,3 +81,7 @@ Ver [revisión funcional v2](ux-functional-review.md) para recorridos propuestos
 ## Pádel vigente
 
 90 minutos, ARS 40.000 configurable, 1 crédito por turno sin saldo monetario. Modificar sin cobro ni crédito; cancelar elegiblemente emite exactamente uno. Reservar con crédito no requiere nuevo pago. [Reglas y pendientes](padel-rules.md). PostgreSQL impone integridad/permisos. El roadmap actual reemplaza la postergación histórica a 2027.
+
+## Alcance de la demo comercial — 1 de diciembre de 2026
+
+La demo añade el recorrido completo de solicitud/cancelación de quinchos; cinco noticias fechadas, cinco beneficios de comercios ficticios, tres eventos públicos y buffet ilustrativo; cuotas pagadas/pendiente/vencida, movimientos y pago simulado con comprobante no fiscal; dos entrenamientos históricos y frecuencia coherente de dos días. Las operaciones sólo modifican la sesión. La guía y las limitaciones están en [demo-commercial.md](demo-commercial.md). Las reglas y operaciones de producción siguen pendientes de aprobación e implementación.

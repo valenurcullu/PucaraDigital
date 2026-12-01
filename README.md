@@ -12,6 +12,8 @@ Gimnasio permite seguir una rutina asignada, registrar series con pesos opcional
 
 El fixture deportivo reúne Rugby y Hockey en una sola pantalla: elegir grupo o línea muestra todas sus divisiones/equipos juntos. Próxima fecha/Resultados y las flechas permiten recorrer jornadas completas, agrupadas por día. Inicio destaca las Primeras desde la misma lista de partidos. Las sedes pertenecen a cada encuentro y los resultados infantiles de Rugby quedan excluidos. El catálogo y los marcadores son ficticios.
 
+Quinchos tiene solicitud y cancelación demo con estado compartido en Mis reservas y Agenda, más ejemplos aprobados/rechazados. La demo incluye cinco noticias, cinco beneficios de fantasía, tres eventos, buffet ilustrativo, historial inicial de gimnasio y cuenta corriente con cuotas, movimientos y comprobantes sin validez fiscal. Los pagos de cuotas son simulaciones explícitas. [Guía de presentación](docs/demo-commercial.md).
+
 El backend de desarrollo conserva identidad, autorización y comandos de pádel en PostgreSQL. La app móvil usa datos ficticios. [Guía del backend local](supabase/README.md).
 
 Para retomar el trabajo, leer [AGENTS.md](AGENTS.md) (Codex), [CLAUDE.md](CLAUDE.md) y [estado actual](docs/current-status.md). Ver [roadmap](docs/roadmap.md) y [verificaciones](docs/verification.md).
@@ -20,7 +22,7 @@ Para retomar el trabajo, leer [AGENTS.md](AGENTS.md) (Codex), [CLAUDE.md](CLAUDE
 
 Expo incluye `react-native-web` 0.21.4 y `react-dom` 19.3.0 como dependencias de la app móvil. La exportación local se genera con `pnpm --filter @pucara/mobile exec expo export --platform web --output-dir dist/web`. Para las plataformas nativas, usar `pnpm --filter @pucara/mobile exec expo export --platform android --platform ios --output-dir dist/native`.
 
-El artefacto web es una SPA y requiere que el hosting resuelva las rutas hacia `index.html`. Antes de publicar el QR público, falta adaptar la barra web de NativeTabs al navegador móvil y validar Safari en iPhone. La barra web del SDK actual se ubica arriba y puede superponerse con la cabecera. Los datos se reinician al recargar. La publicación queda pendiente.
+El artefacto web es una SPA y requiere que el hosting resuelva las rutas hacia `index.html`. La barra web ya utiliza la variante JS inferior de Expo Router, con iconos y áreas seguras. Antes del QR público faltan validación física en Safari/iPhone y Android, hosting HTTPS y revisión del reinicio/persistencia de la sesión. Los datos se reinician al recargar. La publicación queda pendiente.
 
 ## Requisitos
 

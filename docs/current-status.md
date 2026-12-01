@@ -20,7 +20,23 @@ La envoltura web mantiene un aviso DEMO discreto por encima del contenido y reca
 
 Pasaron 95 tests, lint, TypeScript, formato, build Next y exportaciones Expo web/iOS/Android. Se verificaron recorridos en Chromium y WebKit automatizados, 320/390/430 px, horizontal y tablet, scroll, hojas y teclado; además gestos táctiles simulados en Chromium. Falta aceptación física en Safari/iPhone y Chrome/Android, teclado real y VoiceOver/TalkBack. [Capturas](design/verification/2026-12-01-web-movil.jpg).
 
-El artefacto de demo es `apps/mobile/dist/web`, independiente de Metro. Publicación HTTPS y QR público pendientes. Quinchos, contenido de beneficios/eventos y reinicio/persistencia de demo conservan los faltantes de la auditoría: este bloque sólo estabiliza presentación y navegación.
+El artefacto de demo es `apps/mobile/dist/web`, independiente de Metro. Publicación HTTPS y QR público pendientes. El cierre comercial siguiente completa Quinchos y el contenido. Reinicio y persistencia de sesión siguen pendientes; este bloque de estabilización no los modificó.
+
+## Cierre comercial de Quinchos y contenido — 1 de diciembre
+
+Base local `d1eac39`; implementación en `12be037`, todavía sin publicar. Quinchos permite elegir entre dos espacios de ejemplo y franjas de mediodía o noche, revisar y solicitar. Las solicitudes nuevas quedan pendientes, aparecen en Mis reservas y Agenda y pueden cancelarse. La franja se libera y el registro cancelado queda consultable. Hay ejemplos precargados aprobado y rechazado, sin panel de decisión. Las solicitudes pendientes/aprobadas del titular impiden superponer otras solicitudes en la demo; no se generan créditos ni movimientos de pádel.
+
+Inicio y Club abren Quinchos en sus stacks existentes. Las solicitudes nocturnas terminan al día siguiente; Agenda identifica la continuidad y se actualiza al cancelar. Las capacidades, franjas, anticipación, aprobación y condiciones comerciales son ejemplos o decisiones pendientes del club.
+
+El catálogo central reúne cinco noticias fechadas, cinco beneficios de comercios de fantasía, tres eventos públicos con detalle y un buffet ilustrativo con horarios, menú, servicios y contacto no accionable. Las noticias reemplazan los textos de desarrollo del sistema. Los eventos públicos no se incorporan automáticamente a la Agenda personal. Los recursos gráficos reutilizan el sistema visual aprobado, sin imágenes ni logos de terceros.
+
+Cuenta corriente muestra dos cuotas pagadas, una próxima y otra vencida, movimientos de cargos/pagos y comprobantes ilustrativos. Un pago simulado cambia únicamente la cuota elegida, recalcula el saldo y agrega un movimiento y un comprobante una sola vez. El saldo inicial de ejemplo es $116.000 (incluye $58.000 vencidos y $58.000 próximos); simular el pago vencido deja $58.000. Los comprobantes indican SIN VALIDEZ FISCAL y no acreditan pagos reales.
+
+Gimnasio inicia con dos registros de ejemplo vinculados a la rutina del titular. La frecuencia se corrigió a dos días por semana, coherente con Día A y Día B. Los registros de familiares siguen separados. No se agregaron estadísticas del jugador.
+
+El estado sigue en memoria durante la sesión; recargar lo reinicia. No hay proveedores de pago, autenticación productiva, aprobación administrativa ni conexión Supabase. Los modelos y mutaciones nuevas están expresamente identificados como demo. Se preservó la estabilización de navegación web del bloque anterior.
+
+Validación: 115 tests (55 compartidos y 60 móviles), formato, lint y TypeScript; exportaciones web/iOS/Android y build Next. Recorridos completos en Chromium y WebKit automatizados, incluidas regresiones de Pádel, actividades y gimnasio, con revisión responsive 320/390/430/768 px y horizontal. Falta aceptación en dispositivos físicos. [Guía de la demo](demo-commercial.md) · [Capturas](design/verification/2026-12-01-demo-comercial.jpg) · [Verificaciones](verification.md).
 
 ## Fixture de Rugby y Hockey
 
@@ -68,7 +84,7 @@ En Windows se aplicaron migraciones y seed y se probaron autorización, integrid
 
 ## Para retomar
 
-1. Probar Fixture en iPhone: grupo/línea → jornada completa → Resultados → jornada anterior/siguiente → regreso. Confirmar con el club las categorías por línea y entregar las referencias deportivas. Probar en iPhone Gimnasio → eliminar → Deshacer → apagar/encender Registrar pesos → marcar todas → desmarcar una → finalizar. Aceptar la estabilización web en iPhone y Android físicos y completar el despliegue HTTPS antes del QR público. Probar Yoga/Funcional para el titular y un menor, inscripción → Agenda → baja. Revisar teclado, VoiceOver, texto ampliado y gesto de regreso. Probar Perfil de Sofía → Ver carnet / Ver agenda y Pádel → Ver en Agenda. En otro equipo con contenedores, arrancar Supabase con PostgreSQL 17 y correr la batería sobre la base ficticia.
+1. Validar Quinchos (solicitar → Mis reservas → Agenda → cancelar), cuotas (simular pago → movimiento → comprobante) y los nuevos detalles en Safari/iPhone y Chrome/Android físicos. Revisar teclado, texto ampliado y lectores de pantalla. Acordar persistencia/reinicio de la demo y preparar hosting HTTPS para el QR público. Probar Fixture en iPhone: grupo/línea → jornada completa → Resultados → jornada anterior/siguiente → regreso. Confirmar con el club las categorías por línea y entregar las referencias deportivas. Probar en iPhone Gimnasio → eliminar → Deshacer → apagar/encender Registrar pesos → marcar todas → desmarcar una → finalizar. Aceptar la estabilización web en iPhone y Android físicos y completar el despliegue HTTPS antes del QR público. Probar Yoga/Funcional para el titular y un menor, inscripción → Agenda → baja. Revisar teclado, VoiceOver, texto ampliado y gesto de regreso. Probar Perfil de Sofía → Ver carnet / Ver agenda y Pádel → Ver en Agenda. En otro equipo con contenedores, arrancar Supabase con PostgreSQL 17 y correr la batería sobre la base ficticia.
 2. Validar la API con sesiones Auth reales de ambos clubes, incluidos vínculos revocados. Implementar el lector autenticado de disponibilidad para esta pantalla y verificar los rangos de fechas con turnos publicados en esa base.
 3. Acordar con el club verificación del padrón, permisos de menores, cancelación y reintegros. El pago real requiere además proveedor, retención y conciliación. Gimnasio con asignación de rutinas y registro de cargas sigue entre las prioridades deportivas tempranas.
 
