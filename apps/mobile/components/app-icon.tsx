@@ -1,8 +1,11 @@
-import { View } from 'react-native';
+import { View, type ColorValue } from 'react-native';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { memberTheme as theme } from '@pucara/design-tokens';
 
 const symbols = {
+  home: { ios: 'house.fill', android: 'home' },
+  card: { ios: 'person.text.rectangle', android: 'badge' },
+  club: { ios: 'sportscourt', android: 'stadium' },
   arrow: { ios: 'arrow.right', android: 'arrow_forward' },
   chevron: { ios: 'chevron.right', android: 'chevron_right' },
   padel: { ios: 'tennis.racket', android: 'sports_tennis' },
@@ -42,7 +45,7 @@ export function AppIcon({
 }: {
   name: AppIconName;
   size?: number;
-  color?: string;
+  color?: ColorValue;
 }) {
   return (
     <View
@@ -52,7 +55,7 @@ export function AppIcon({
       pointerEvents="none"
     >
       <SymbolView
-        name={symbols[name]}
+        name={{ ...symbols[name], web: symbols[name].android }}
         tintColor={color}
         size={size}
         style={{ width: size, height: size }}

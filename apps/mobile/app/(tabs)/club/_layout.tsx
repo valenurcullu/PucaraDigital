@@ -1,3 +1,4 @@
+import { webBackOptions } from '../../../components/web-back';
 import { Stack } from 'expo-router';
 import { Platform } from 'react-native';
 import { memberTheme as theme } from '@pucara/design-tokens';
@@ -5,7 +6,8 @@ export const unstable_settings = { initialRouteName: 'index' };
 export default function MemberStack() {
   return (
     <Stack
-      screenOptions={{
+      screenOptions={({ navigation }) => ({
+        ...webBackOptions(() => navigation.goBack()),
         headerStyle: { backgroundColor: theme.color.background },
         headerTintColor: theme.color.action,
         headerTitleAlign: Platform.OS === 'ios' ? 'center' : 'left',
@@ -15,7 +17,7 @@ export default function MemberStack() {
           color: theme.color.text,
         },
         contentStyle: { backgroundColor: theme.color.background },
-      }}
+      })}
     >
       <Stack.Screen
         name="index"

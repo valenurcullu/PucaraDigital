@@ -1,3 +1,4 @@
+import { webBackOptions } from '../../../components/web-back';
 import { PreferenceProvider } from '../../../features/account/preferences';
 import { Stack } from 'expo-router';
 import { Platform } from 'react-native';
@@ -7,7 +8,8 @@ export default function MemberStack() {
   return (
     <PreferenceProvider>
       <Stack
-        screenOptions={{
+        screenOptions={({ navigation }) => ({
+          ...webBackOptions(() => navigation.goBack()),
           headerStyle: { backgroundColor: theme.color.background },
           headerTintColor: theme.color.action,
           headerTitleAlign: Platform.OS === 'ios' ? 'center' : 'left',
@@ -17,7 +19,7 @@ export default function MemberStack() {
             color: theme.color.text,
           },
           contentStyle: { backgroundColor: theme.color.background },
-        }}
+        })}
       >
         <Stack.Screen
           name="index"

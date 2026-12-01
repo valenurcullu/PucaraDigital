@@ -24,6 +24,9 @@ describe('contraste AA de texto y superficies', () => {
     const c = memberTheme.color;
     for (const [ink, fill] of [
       [c.text, c.surface],
+      [c.tabInactive, c.surface],
+      [c.action, c.surface],
+      [c.warning, c.warningBackground],
       [c.secondaryText, c.background],
       [c.secondaryText, c.navySoft],
       [c.action, c.actionSoft],
