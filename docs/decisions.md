@@ -153,3 +153,9 @@ Cuotas, movimientos y comprobantes se modelan separados. Un pago simulado de una
 Noticias, beneficios, eventos y buffet se centralizan en un catálogo ficticio. Los eventos públicos no son compromisos personales. La rutina y el historial inicial mantienen dos días y las mismas identidades demo.
 
 No se modifica PostgreSQL ni Supabase. Estado en memoria, reinicio/persistencia, aprobación real y pago productivo se mantienen separados de este alcance.
+
+## ADR-026 — Persistencia web de operaciones demo y reinicio (2026-12-02)
+
+La demo web conserva una sola clave local versionada con fecha base y comandos aceptados, sin duplicar catálogos ni identidades. La recuperación valida y reproduce todas las operaciones con las funciones demo existentes; un documento inválido o incompatible recupera los ejemplos completos. Cambios de seed/semántica requieren una versión nueva. No es persistencia transaccional ni autorización productiva.
+
+Cuenta incorpora Reiniciar demo con confirmación y limpieza exclusiva de su clave; descarta también borradores abiertos. El acceso a localStorage se limita al adaptador web tras el montaje. Ante bloqueos/cuota, la demo continúa en memoria y lo informa. Expo nativo conserva su comportamiento sin almacenamiento ni dependencias adicionales. No hay sincronización entre pestañas, usuarios reales ni servicios remotos. Contrato, fecha base y límites: [demo-persistence.md](demo-persistence.md).

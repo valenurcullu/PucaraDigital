@@ -1,6 +1,16 @@
 # Estado actual de Pucará Digital
 
-Actualizado el 1 de diciembre de 2026. El Hito 2 partió de `af9f5b7`, sincronizado con la rama principal de GitHub al inicio. El desarrollo activo usa el clon del escritorio de Windows.
+Actualizado el 2 de diciembre de 2026. El Hito 2 partió de `af9f5b7`, sincronizado con la rama principal de GitHub al inicio. El desarrollo activo usa el clon del escritorio de Windows.
+
+## Persistencia local y reinicio — 2 de diciembre
+
+Base `6dbe867`, limpia y sincronizada con GitHub al comenzar; implementación local en `f29a910`, sin publicar. La web recupera reservas/créditos de Pádel, solicitudes/cancelaciones de Quinchos, inscripciones/cupos por integrante, entrenamientos (incluidos pesos opcionales y series) y cuotas/pagos/comprobantes simulados después de recargar. Cuenta incluye Reiniciar demo con confirmación; repone todos los ejemplos y descarta formularios abiertos. Los catálogos y las tres identidades no se guardan. No hay módulo wellness demo.
+
+Se usa localStorage únicamente en el adaptador web y después de montar. El documento versionado contiene la fecha base y operaciones locales validadas, reconstruidas mediante las mismas funciones demo existentes; no duplica reglas ni crea un backend. Se rechazan documentos corruptos, de otra versión o con operaciones incompatibles, recuperando los ejemplos completos. Sin almacenamiento, continúa en memoria y lo indica en Cuenta. Expo Go sigue en memoria, sin dependencias nuevas.
+
+Validación: **135 tests** (55 compartidos y 80 móviles), formato, ESLint y TypeScript; build Next y exportaciones Expo web/iOS/Android. Chromium y WebKit automatizados verificaron recargas por módulo, crédito sin duplicación, contexto independiente, confirmación descartada/reinicio completo, datos inválidos y almacenamiento bloqueado, sin errores JavaScript ni solicitudes externas. Reinicio revisado a 320 px. No se probaron dispositivos físicos. [Contrato y límites](demo-persistence.md) · [Verificaciones](verification.md).
+
+Este bloque reemplaza los límites históricos de persistencia descritos en las entregas anteriores. Hosting HTTPS, QR público y aceptación física siguen pendientes. No hubo push.
 
 ## Aplicación
 
@@ -24,7 +34,7 @@ El artefacto de demo es `apps/mobile/dist/web`, independiente de Metro. Publicac
 
 ## Cierre comercial de Quinchos y contenido — 1 de diciembre
 
-Base local `d1eac39`; implementación en `12be037`, todavía sin publicar. Quinchos permite elegir entre dos espacios de ejemplo y franjas de mediodía o noche, revisar y solicitar. Las solicitudes nuevas quedan pendientes, aparecen en Mis reservas y Agenda y pueden cancelarse. La franja se libera y el registro cancelado queda consultable. Hay ejemplos precargados aprobado y rechazado, sin panel de decisión. Las solicitudes pendientes/aprobadas del titular impiden superponer otras solicitudes en la demo; no se generan créditos ni movimientos de pádel.
+Base local `d1eac39`; implementación en `12be037`, publicada junto con el cierre `6dbe867`. Quinchos permite elegir entre dos espacios de ejemplo y franjas de mediodía o noche, revisar y solicitar. Las solicitudes nuevas quedan pendientes, aparecen en Mis reservas y Agenda y pueden cancelarse. La franja se libera y el registro cancelado queda consultable. Hay ejemplos precargados aprobado y rechazado, sin panel de decisión. Las solicitudes pendientes/aprobadas del titular impiden superponer otras solicitudes en la demo; no se generan créditos ni movimientos de pádel.
 
 Inicio y Club abren Quinchos en sus stacks existentes. Las solicitudes nocturnas terminan al día siguiente; Agenda identifica la continuidad y se actualiza al cancelar. Las capacidades, franjas, anticipación, aprobación y condiciones comerciales son ejemplos o decisiones pendientes del club.
 
@@ -84,7 +94,7 @@ En Windows se aplicaron migraciones y seed y se probaron autorización, integrid
 
 ## Para retomar
 
-1. Validar Quinchos (solicitar → Mis reservas → Agenda → cancelar), cuotas (simular pago → movimiento → comprobante) y los nuevos detalles en Safari/iPhone y Chrome/Android físicos. Revisar teclado, texto ampliado y lectores de pantalla. Acordar persistencia/reinicio de la demo y preparar hosting HTTPS para el QR público. Probar Fixture en iPhone: grupo/línea → jornada completa → Resultados → jornada anterior/siguiente → regreso. Confirmar con el club las categorías por línea y entregar las referencias deportivas. Probar en iPhone Gimnasio → eliminar → Deshacer → apagar/encender Registrar pesos → marcar todas → desmarcar una → finalizar. Aceptar la estabilización web en iPhone y Android físicos y completar el despliegue HTTPS antes del QR público. Probar Yoga/Funcional para el titular y un menor, inscripción → Agenda → baja. Revisar teclado, VoiceOver, texto ampliado y gesto de regreso. Probar Perfil de Sofía → Ver carnet / Ver agenda y Pádel → Ver en Agenda. En otro equipo con contenedores, arrancar Supabase con PostgreSQL 17 y correr la batería sobre la base ficticia.
+1. Validar Quinchos (solicitar → Mis reservas → Agenda → cancelar), cuotas (simular pago → movimiento → comprobante) y los nuevos detalles en Safari/iPhone y Chrome/Android físicos. Revisar teclado, texto ampliado y lectores de pantalla. Validar persistencia/reinicio en esos dispositivos y preparar hosting HTTPS para el QR público. Probar Fixture en iPhone: grupo/línea → jornada completa → Resultados → jornada anterior/siguiente → regreso. Confirmar con el club las categorías por línea y entregar las referencias deportivas. Probar en iPhone Gimnasio → eliminar → Deshacer → apagar/encender Registrar pesos → marcar todas → desmarcar una → finalizar. Aceptar la estabilización web en iPhone y Android físicos y completar el despliegue HTTPS antes del QR público. Probar Yoga/Funcional para el titular y un menor, inscripción → Agenda → baja. Revisar teclado, VoiceOver, texto ampliado y gesto de regreso. Probar Perfil de Sofía → Ver carnet / Ver agenda y Pádel → Ver en Agenda. En otro equipo con contenedores, arrancar Supabase con PostgreSQL 17 y correr la batería sobre la base ficticia.
 2. Validar la API con sesiones Auth reales de ambos clubes, incluidos vínculos revocados. Implementar el lector autenticado de disponibilidad para esta pantalla y verificar los rangos de fechas con turnos publicados en esa base.
 3. Acordar con el club verificación del padrón, permisos de menores, cancelación y reintegros. El pago real requiere además proveedor, retención y conciliación. Gimnasio con asignación de rutinas y registro de cargas sigue entre las prioridades deportivas tempranas.
 

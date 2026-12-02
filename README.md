@@ -4,11 +4,11 @@ Plataforma del Club Pucará, desarrollada por Suplio. Monorepo oficial: https://
 
 ## Estado
 
-Inicio, Club, la barra de cinco pestañas y Pádel implementan el diseño aprobado en `30160b0`. Desde **Reservar pádel** se eligen día y horario en la única cancha del club. La app permite ensayar pago, crédito, modificación y cancelación. Desde Mis reservas, **Modificar** permite elegir y confirmar otro turno dentro de la misma hoja. Los cambios actualizan Mis reservas y Agenda durante la sesión y se descartan al reiniciar. El diseño y el alcance por plataforma están en el [sistema visual](docs/design-system.md).
+Inicio, Club, la barra de cinco pestañas y Pádel implementan el diseño aprobado en `30160b0`. Desde **Reservar pádel** se eligen día y horario en la única cancha del club. La app permite ensayar pago, crédito, modificación y cancelación. Desde Mis reservas, **Modificar** permite elegir y confirmar otro turno dentro de la misma hoja. Los cambios actualizan Mis reservas y Agenda. En navegador se conservan al recargar hasta usar Reiniciar demo; Expo Go sigue usando memoria. El diseño y el alcance por plataforma están en el [sistema visual](docs/design-system.md).
 
 Agenda 1f, Carnet y Cuenta comparten los perfiles ficticios de Martín, Sofía y Tomás. Desde el perfil de un menor se puede abrir su agenda o presentar su carnet de ejemplo. Cuenta reúne cuotas, movimientos de pago, becas y preferencias de esta sesión. Los QR contienen únicamente texto demo.
 
-Gimnasio permite seguir una rutina asignada, registrar series con pesos opcionales, eliminar con Deshacer y consultar el historial por persona. Yoga y Funcional permiten inscribirse o cancelar con actualización de cupos y Agenda. Los borradores y registros se conservan durante la sesión demo.
+Gimnasio permite seguir una rutina asignada, registrar series con pesos opcionales, eliminar con Deshacer y consultar el historial por persona. Yoga y Funcional permiten inscribirse o cancelar con actualización de cupos y Agenda. Los registros se conservan al recargar en web; los formularios sin confirmar no se guardan.
 
 El fixture deportivo reúne Rugby y Hockey en una sola pantalla: elegir grupo o línea muestra todas sus divisiones/equipos juntos. Próxima fecha/Resultados y las flechas permiten recorrer jornadas completas, agrupadas por día. Inicio destaca las Primeras desde la misma lista de partidos. Las sedes pertenecen a cada encuentro y los resultados infantiles de Rugby quedan excluidos. El catálogo y los marcadores son ficticios.
 
@@ -22,7 +22,7 @@ Para retomar el trabajo, leer [AGENTS.md](AGENTS.md) (Codex), [CLAUDE.md](CLAUDE
 
 Expo incluye `react-native-web` 0.21.4 y `react-dom` 19.3.0 como dependencias de la app móvil. La exportación local se genera con `pnpm --filter @pucara/mobile exec expo export --platform web --output-dir dist/web`. Para las plataformas nativas, usar `pnpm --filter @pucara/mobile exec expo export --platform android --platform ios --output-dir dist/native`.
 
-El artefacto web es una SPA y requiere que el hosting resuelva las rutas hacia `index.html`. La barra web ya utiliza la variante JS inferior de Expo Router, con iconos y áreas seguras. Antes del QR público faltan validación física en Safari/iPhone y Android, hosting HTTPS y revisión del reinicio/persistencia de la sesión. Los datos se reinician al recargar. La publicación queda pendiente.
+El artefacto web es una SPA y requiere que el hosting resuelva las rutas hacia `index.html`. La barra web ya utiliza la variante JS inferior de Expo Router, con iconos y áreas seguras. Antes del QR público faltan validación física en Safari/iPhone y Android, hosting HTTPS. La persistencia local y el reinicio con confirmación están implementados en Cuenta. La publicación queda pendiente.
 
 ## Requisitos
 
@@ -49,7 +49,9 @@ Ejecutar las aplicaciones en terminales separadas. Web: http://localhost:3000. E
 
 ## Demo en navegador móvil
 
-Exportar con `pnpm --filter @pucara/mobile exec expo export --platform web --output-dir dist/web`. Publicar el contenido de `apps/mobile/dist/web` desde la raíz de un hosting HTTPS con fallback SPA a index.html. Es la misma experiencia de socios, con barra inferior e iconos compatibles con navegador; el build Next es otra aplicación. No necesita Metro ni Supabase. Las interacciones siguen siendo ficticias y se reinician al recargar. El despliegue y QR público quedan pendientes.
+Exportar con `pnpm --filter @pucara/mobile exec expo export --platform web --output-dir dist/web`. Publicar el contenido de `apps/mobile/dist/web` desde la raíz de un hosting HTTPS con fallback SPA a index.html. Es la misma experiencia de socios, con barra inferior e iconos compatibles con navegador; el build Next es otra aplicación. No necesita Metro ni Supabase. Las interacciones siguen siendo ficticias; las operaciones se guardan sólo en el navegador del visitante. Cuenta → Reiniciar demo recupera los ejemplos iniciales. El despliegue y QR público quedan pendientes.
+
+La persistencia usa una única clave local, validada y versionada, sin almacenar catálogos o identidades. [Contrato y límites](docs/demo-persistence.md).
 
 ## Calidad
 
@@ -75,7 +77,7 @@ pnpm --filter @pucara/mobile export
 - `supabase`: configuración del CLI, migraciones, seed sintético y pruebas SQL y concurrentes.
 - `docs`: arquitectura, producto, propuestas, decisiones y evidencias.
 
-Los datos demo son ficticios, de lectura y sin persistencia; fechas relativas al día del club al abrir la sesión. Modificar/Cancelar e Inscribirme/Cancelar inscripción están deshabilitados con explicación; el Carnet contiene un espacio QR textual no escaneable. Seleccionar modo real produce un error explícito hasta implementar su adaptador. La P tipográfica es un placeholder, no el escudo oficial.
+Los datos demo son ficticios. Reservas, inscripciones, entrenamientos y pagos simulados se guardan localmente en web; no son operaciones reales. La fecha base se conserva para recuperar la misma demostración y se renueva al reiniciar. El Carnet contiene un QR ilustrativo sin validez de acceso. Seleccionar modo real produce un error explícito hasta implementar su adaptador. La P tipográfica es un placeholder, no el escudo oficial.
 
 ## Paquetes compartidos y entorno anterior
 

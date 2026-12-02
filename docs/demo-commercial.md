@@ -1,6 +1,6 @@
 # Demo comercial de Pucará Digital
 
-Los datos son ficticios y las operaciones sólo afectan la memoria del navegador o Expo Go. Una recarga restaura los ejemplos. La demo no usa Supabase ni proveedores de pago.
+Los datos son ficticios. Las operaciones se guardan sólo en este navegador y se recuperan al recargar. Expo Go conserva su comportamiento en memoria. La demo no usa Supabase ni proveedores de pago.
 
 ## Recorrido sugerido
 
@@ -10,7 +10,8 @@ Los datos son ficticios y las operaciones sólo afectan la memoria del navegador
 4. **Beneficios:** consultar cinco comercios de fantasía y abrir condiciones y vigencia. No representan convenios ni pueden canjearse.
 5. **Eventos y Buffet:** consultar eventos públicos y el menú ilustrativo. Los eventos públicos no se suman a Agenda y no hay pedidos.
 6. **Gimnasio:** consultar los dos registros iniciales, comenzar Día A/B y completar una nueva sesión. El historial pertenece al titular. Los familiares sin rutina conservan su estado vacío válido.
-7. **Regresiones:** recorrer las cinco pestañas, Pádel, inscripciones y Agenda familiar; su estado permanece compartido dentro de la sesión.
+7. **Persistencia:** crear una solicitud, inscribirse, registrar una serie y simular un pago; recargar y comprobar sus estados. Ir a Cuenta → Reiniciar demo, conservar cambios primero y luego confirmar. Verificar que vuelven los ejemplos de todos los módulos.
+8. **Regresiones:** recorrer las cinco pestañas, Pádel, inscripciones y Agenda familiar; su estado permanece compartido dentro de la sesión.
 
 ## Ejemplos centralizados
 
@@ -36,8 +37,10 @@ Las nuevas pantallas reutilizan los componentes y tokens del handoff de Claude. 
 
 ## Límites y publicación
 
+Si el navegador bloquea o agota el almacenamiento, la app continúa en memoria y lo indica en Cuenta. Si no puede borrar lo guardado, no informa un reinicio exitoso. [Detalle técnico](demo-persistence.md).
+
 Las tres identidades son ficticias. Los ámbitos familiares sólo sirven a la presentación; no son una autorización de producción. Las operaciones críticas reales deberán implementarse y probarse en el backend correspondiente.
 
-Persistencia local y reinicio explícito de la demo siguen pendientes de decisión. Los enlaces a registros creados durante la sesión dejan de resolverlos al recargar; los datos de ejemplo precargados vuelven a estar disponibles. Las páginas conservan controles de regreso y acceso a sus listados.
+Para volver a los ejemplos: Cuenta → Reiniciar demo → Confirmar reinicio. Conservar mis cambios cierra la confirmación sin alterar datos. Los enlaces a registros creados se mantienen al recargar en el mismo navegador/origen; dejan de existir tras reiniciar. Otro navegador o perfil comienza con sus propios ejemplos. Las preferencias de notificación y los borradores sin confirmar no se persisten. No existe un módulo wellness demo.
 
 La exportación estática de Expo en `apps/mobile/dist/web` es independiente de Metro. Para la demo pública faltan hosting HTTPS con fallback SPA, validación física y QR a la URL final. No se publicó en este bloque.

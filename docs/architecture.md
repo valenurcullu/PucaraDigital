@@ -73,3 +73,7 @@ Se conserva Expo/React Native, Next.js y Supabase/PostgreSQL. [database.md](data
 Expo Router NativeTabs (SDK 58) para cinco pestañas; Stack nativo para módulos, partido, comunicación y reserva. Un provider encima mantiene la lectura demo entre pestañas; no hay store ni biblioteca de consultas adicional. Tokens nativos separados de los heredados web; componentes por plataforma. Las fechas se presentan en la zona del club, no en la del host.
 
 Referencia: [Native tabs de Expo](https://docs.expo.dev/router/advanced/native-tabs/). Los recorridos y límites de validación constan en [navegación](navigation.md).
+
+## Persistencia comercial demo — 2026-12-02
+
+El proveedor móvil mantiene el estado compartido y registra sólo los comandos demo aceptados mediante las funciones existentes. El adaptador web usa localStorage después del montaje; la variante nativa permanece en memoria. Un documento versionado con fecha base permite recomponer la misma demostración sin persistir catálogos o identidades. Cuenta permite confirmar el reinicio de todos los módulos locales. No hay backend, autorización ni almacenamiento remoto nuevo. Ver [contrato y límites](demo-persistence.md) y ADR-026.
