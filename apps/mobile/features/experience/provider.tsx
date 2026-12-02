@@ -1,5 +1,6 @@
 import {
   createContext,
+  Fragment,
   useCallback,
   useContext,
   useEffect,
@@ -9,17 +10,23 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  createDemoExperience,
   createDemoExperienceReader,
-  previewSports,
-  previewQuincho,
-  previewAccount,
   type QuinchoIntent,
   type AccountIntent,
   type SportsIntent,
   type MemberExperience,
 } from '@pucara/shared';
+import type { DemoPadelIntent } from '../padel/demo-session';
+import {
+  advanceDemoSession,
+  resetDemoSession,
+  restoreDemoSession,
+  type LocalDemoSession,
+  type PersistenceStatus,
+} from './demo-persistence';
+import { demoStorage } from './demo-storage';
 
-import { previewPadel, type DemoPadelIntent } from '../padel/demo-session';
 type LoadState =
   | { status: 'loading' }
   | { status: 'error'; message: string }
@@ -27,6 +34,10 @@ type LoadState =
 interface ExperienceContextValue {
   state: LoadState;
   reload: () => void;
+  resetDemo: () => boolean;
+  persistence: PersistenceStatus;
+  recovered: boolean;
+  resetCount: number;
   preview: (
     intent: DemoPadelIntent | SportsIntent | QuinchoIntent | AccountIntent,
     expected: MemberExperience,
@@ -36,51 +47,56 @@ const ExperienceContext = createContext<ExperienceContextValue | null>(null);
 
 export function ExperienceProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<LoadState>({ status: 'loading' });
-  const snapshot = useRef<MemberExperience | null>(null);
+  const session = useRef<LocalDemoSession | null>(null);
+  const [persistence, setPersistence] = useState<PersistenceStatus>('session');
+  const [recovered, setRecovered] = useState(false);
+  const [resetCount, setResetCount] = useState(0);
+  const publish = useCallback((next: LocalDemoSession) => {
+    session.current = next;
+    setPersistence(next.persistence);
+    setRecovered(next.recovered);
+    setState({ status: 'ready', data: next.data });
+  }, []);
   const preview = useCallback(
     (
       intent: DemoPadelIntent | SportsIntent | QuinchoIntent | AccountIntent,
       expected: MemberExperience,
     ) => {
-      if (snapshot.current !== expected) return false;
-      const next =
-        intent.action === 'book' ||
-        intent.action === 'move' ||
-        intent.action === 'cancel'
-          ? previewPadel(expected, intent)
-          : intent.action === 'quincho-request' ||
-              intent.action === 'quincho-cancel'
-            ? previewQuincho(expected, intent)
-            : intent.action === 'fee-pay-demo'
-              ? previewAccount(expected, intent)
-              : previewSports(expected, intent);
+      const current = session.current;
+      if (!current || current.data !== expected) return false;
+      const next = advanceDemoSession(current, intent, demoStorage);
       if (!next) return false;
-      snapshot.current = next;
-      setState({ status: 'ready', data: next });
+      publish(next);
       return true;
     },
-    [],
+    [publish],
   );
+  const resetDemo = useCallback(() => {
+    if (!session.current) return false;
+    const next = resetDemoSession(createDemoExperience(), demoStorage);
+    if (!next) return false;
+    publish(next);
+    // Discard open sheets, forms and stale selections as well as the shared data.
+    setResetCount((count) => count + 1);
+    return true;
+  }, [publish]);
   const [revision, setRevision] = useState(0);
   const reload = useCallback(() => {
-    snapshot.current = null;
+    session.current = null;
     setState({ status: 'loading' });
     setRevision((value) => value + 1);
   }, []);
   useEffect(() => {
     const controller = new AbortController();
-    // One initial demo snapshot shared by all tabs. Preview mutations remain in memory.
     Promise.resolve()
       .then(() =>
         createDemoExperienceReader(process.env.EXPO_PUBLIC_DATA_MODE).read(
           controller.signal,
         ),
       )
-      .then((data) => {
-        if (!controller.signal.aborted) {
-          snapshot.current = data;
-          setState({ status: 'ready', data });
-        }
+      .then((seed) => {
+        if (!controller.signal.aborted)
+          publish(restoreDemoSession(seed, demoStorage));
       })
       .catch((error: unknown) => {
         if (!controller.signal.aborted)
@@ -93,14 +109,22 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
           });
       });
     return () => controller.abort();
-  }, [revision]);
+  }, [revision, publish]);
   const value = useMemo(
-    () => ({ state, reload, preview }),
-    [state, reload, preview],
+    () => ({
+      state,
+      reload,
+      preview,
+      resetDemo,
+      persistence,
+      recovered,
+      resetCount,
+    }),
+    [state, reload, preview, resetDemo, persistence, recovered, resetCount],
   );
   return (
     <ExperienceContext.Provider value={value}>
-      {children}
+      <Fragment key={resetCount}>{children}</Fragment>
     </ExperienceContext.Provider>
   );
 }

@@ -156,6 +156,10 @@ beforeEach(() => {
   harness.navigate.mockClear();
   harness.controls.clear();
   vi.mocked(useExperience).mockReturnValue({
+    resetDemo: vi.fn(),
+    persistence: 'session',
+    recovered: false,
+    resetCount: 0,
     state: { status: 'ready', data: demo },
     preview: vi.fn(),
     reload: vi.fn(),
@@ -218,6 +222,10 @@ describe('recorridos renderizados con las pantallas y el Slot de enlaces', () =>
       expect(harness.controls.get(name)?.press).toBeTypeOf('function');
     const retry = vi.fn();
     vi.mocked(useExperience).mockReturnValue({
+      resetDemo: vi.fn(),
+      persistence: 'session',
+      recovered: false,
+      resetCount: 0,
       state: { status: 'error', message: 'Error de prueba' },
       preview: vi.fn(),
       reload: retry,
@@ -226,6 +234,10 @@ describe('recorridos renderizados con las pantallas y el Slot de enlaces', () =>
     harness.controls.get('Volver a intentar')?.press?.();
     expect(retry).toHaveBeenCalledOnce();
     vi.mocked(useExperience).mockReturnValue({
+      resetDemo: vi.fn(),
+      persistence: 'session',
+      recovered: false,
+      resetCount: 0,
       state: { status: 'loading' },
       preview: vi.fn(),
       reload: retry,

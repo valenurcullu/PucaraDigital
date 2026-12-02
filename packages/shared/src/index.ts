@@ -19,3 +19,4 @@ export * from './fixture';
 export * from './demo-quinchos';
 export * from './demo-account';
 export * from './demo-community';
+export * from './demo-journal';

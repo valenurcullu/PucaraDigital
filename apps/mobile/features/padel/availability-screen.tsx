@@ -171,7 +171,7 @@ export function PadelFlow({
         />
         <ReservationRows rows={rows} manage={setManaged} />
         <Label role="meta" ink={color.secondaryText}>
-          DEMO · Horarios ficticios. Los cambios duran solo esta sesión.
+          DEMO · Horarios ficticios. Sin reservas ni pagos reales.
         </Label>
       </ScrollView>
       {slot && panel !== 'success' && (

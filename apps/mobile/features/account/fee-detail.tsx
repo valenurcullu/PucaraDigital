@@ -110,8 +110,8 @@ export function FeeDetail({
           </Label>
           <Label role="number">{formatMoney(due.amountMinor)}</Label>
           <Label>
-            Se marcará esta cuota como pagada sólo en esta sesión y se generará
-            un comprobante ilustrativo sin validez fiscal.
+            Se marcará esta cuota como pagada sólo en la demo y se generará un
+            comprobante ilustrativo sin validez fiscal.
           </Label>
           <Command title="Confirmar pago simulado" onPress={pay} />
           <Command

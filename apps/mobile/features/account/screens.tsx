@@ -1,3 +1,4 @@
+import { DemoSettings } from './demo-settings';
 import { visibleScholarships } from '@pucara/shared';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -85,6 +86,7 @@ export function AccountHome({ data }: { data: MemberExperience }) {
           </View>
         ))}
       </View>
+      <DemoSettings />
       <DemoCaption>Cuenta de demostración</DemoCaption>
     </>
   );
