@@ -1,0 +1,12 @@
+# Public member demo: Expo Web, not the Next.js administrative application.
+[build]
+  base = "."
+  command = "pnpm --filter @pucara/mobile exec expo export --platform web --output-dir dist/web"
+  publish = "apps/mobile/dist/web"
+
+[build.environment]
+  NODE_VERSION = "24.16.0"
+  PNPM_FLAGS = "--frozen-lockfile"
+  EXPO_PUBLIC_DATA_MODE = "demo"
+
+# SPA fallback travels with the artifact in apps/mobile/public/_redirects.

@@ -45,3 +45,5 @@ Thumbs.db
 .agents/
 # pnpm 12 keeps project config in YAML; npmrc is reserved for credentials.
 .npmrc
+# Netlify local site links and tool state
+.netlify/
