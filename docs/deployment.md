@@ -9,13 +9,19 @@ La CLI 27.23.0 creó un proyecto independiente mediante despliegue anónimo, sin
 - URL devuelta por Netlify, comprobada con HTTPS: https://capable-empanada-8e6099.netlify.app.
 - Site ID: `cb2f3040-918f-426f-a4a4-c2cbeb1feb1c`.
 - Deploy ID: `6b12e77391282b2864fbec43`.
-- **Acceso sin credenciales: HTTP 401**, protegido por contraseña temporal. No está validado como demo pública utilizable.
-- Reclamación en la cuenta Netlify y eliminación de la protección: pendientes de acción personal del titular. Se abrió el enlace privado en Chrome; no se versionó ese enlace ni la contraseña.
-- URL pública sin sesión, recorridos HTTPS y QR definitivo: pendientes. No distribuir este sitio como demo definitiva antes de conservarlo en una cuenta y verificar su acceso.
+- Primer acceso: HTTP 401 por protección temporal. Luego la raíz respondió HTTPS 200 y cargó Expo sin contraseña, pero **/agenda y /club/padel devolvieron 404 al recargar/entrar directamente**. No está validado como demo pública utilizable.
+- Reclamación en la cuenta Netlify: pendiente de confirmación personal del titular. Se abrió el enlace privado en Chrome; no se versionó ese enlace ni la contraseña. No se detectó una sesión CLI autenticada.
+- Falta desplegar el ZIP desde la cuenta o mediante CLI autenticada sobre el mismo proyecto, comprobar recargas HTTPS y generar el QR definitivo. No distribuir este sitio como demo terminada.
 
 La documentación oficial limita la reclamación anónima a una hora. Si vence o el sitio deja de responder, subir el ZIP a un proyecto nuevo administrado. Si se reclama correctamente, conservar el mismo proyecto/subdominio y conectar el repositorio desde su configuración si se desean despliegues automáticos; no crear otro sitio por accidente.
 
-La exportación local pasó 135 tests y la revisión en Chromium y WebKit descrita en [verificaciones](verification.md). Eso no acredita la navegación pública mientras siga el HTTP 401.
+La exportación local pasó 135 tests y la revisión en Chromium y WebKit descrita en [verificaciones](verification.md). La prueba pública en ambos motores detectó el fallo de rutas 404; no se da por aprobada.
+
+### Bloqueo concreto del despliegue anónimo
+
+La CLI Netlify 27.23.0 excluye _redirects/_headers del listado de archivos con getDeployFilesFilter. El modo autenticado procesa su configuración separadamente, pero anonymousDeploy reutiliza ese filtro y sólo envía los archivos: el despliegue anónimo observado no aplicó la regla SPA. Se comprobó en su código instalado y mediante las respuestas 404 reales. **No repetir --allow-anonymous para publicar esta SPA.** No es un fallo de Expo ni de la persistencia.
+
+Para terminar sin modificar la app: reclamar el sitio en la ventana de Chrome, abrir **ese proyecto → Deploys** y cargar allí el ZIP preparado (o la carpeta dist/web completa). La carga manual desde Netlify procesa el _redirects incluido. Alternativamente, iniciar sesión personalmente en Netlify CLI y volver a desplegar sobre el Site ID existente con el comando normal, sin --allow-anonymous. Verificar el resultado real antes del QR; no asumir que ya se corrigió por subir archivos.
 
 ## Configuración de Netlify
 
@@ -68,7 +74,7 @@ Netlify instala dependencias y construye en su infraestructura al enlazar GitHub
 
 Desde [Netlify Drop](https://app.netlify.com/drop), iniciar sesión en la cuenta/equipo correcto y arrastrar el ZIP o la carpeta apps/mobile/dist/web. Subir exclusivamente el artefacto exportado. Una carga manual de archivos precompilados no necesita ejecutar el build.
 
-La CLI también permite un despliegue anónimo, reclamable durante una hora: `netlify deploy --allow-anonymous --dir <ruta-absoluta-a-dist/web> --no-build --prod --json`. Usar un directorio temporal sin vínculo a sitios existentes. No reutilizar IDs de otros proyectos. **No tratar un proyecto sin reclamar como hosting comercial definitivo.** El enlace de reclamación es privado: abrirlo personalmente, iniciar sesión y conservar el sitio en la cuenta elegida; no versionarlo ni publicarlo junto al QR. Si vence, usar un proyecto administrado y desplegar el ZIP.
+La CLI también permite un despliegue anónimo, reclamable durante una hora (probado aquí, pero **no apto para el cierre de esta SPA por el fallo de redirects anterior**): `netlify deploy --allow-anonymous --dir <ruta-absoluta-a-dist/web> --no-build --prod --json`. Usar un directorio temporal sin vínculo a sitios existentes. No reutilizar IDs de otros proyectos. **No tratar un proyecto sin reclamar como hosting comercial definitivo.** El enlace de reclamación es privado: abrirlo personalmente, iniciar sesión y conservar el sitio en la cuenta elegida; no versionarlo ni publicarlo junto al QR. Si vence, usar un proyecto administrado y desplegar el ZIP.
 
 La carga manual/anónima no enlaza GitHub automáticamente: los pushes no actualizan la web hasta configurar el despliegue continuo o volver a cargar un artefacto.
 

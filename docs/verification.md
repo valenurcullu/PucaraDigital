@@ -340,3 +340,11 @@ Base `9f54b23`, limpia y sincronizada tras fetch (0/0). Los commits de persisten
 - Faltan habilitar y verificar acceso público, probar las rutas/recargas/persistencia en HTTPS, generar QR y validar dispositivos físicos. Los navegadores automatizados en Windows no son Safari/iPhone o Chrome/Android físicos. La carga anónima no configura despliegue continuo por Git.
 
 [Guía de despliegue, configuración y pasos manuales](deployment.md).
+
+### Validación pública posterior — bloqueo de rutas confirmado
+
+La raíz pasó a HTTPS 200 y se comprobó que entrega el HTML/bundle de Expo desde Netlify sin sesión. Al ejecutar los mismos recorridos contra la URL pública en Chromium y WebKit, se detectaron **404** al recargar/abrir directamente /agenda, /club/padel, /club/quinchos y otras rutas. La carga inicial, recursos y fuentes funcionaron; los recorridos públicos completos NO pasaron. No se generó el QR.
+
+Causa comprobada en el código instalado de netlify-cli@27.23.0: getDeployFilesFilter excluye _redirects y _headers, y anonymousDeploy no incorpora la configuración separada como sí hace la vía autenticada. Por tanto, el despliegue anónimo no aplicó el fallback; el ZIP original sí conserva _redirects en raíz. No se alteró la aplicación para sortear el problema ni se crearon sitios adicionales.
+
+La credencial temporal de Drop no autoriza consultar/administrar el sitio mediante la API normal (HTTP 401); tampoco hay sesión CLI de usuario. El siguiente paso requiere la cuenta del titular: reclamar el sitio y cargar el ZIP en Deploys del mismo proyecto, o iniciar sesión en CLI y efectuar el despliegue normal sobre su Site ID. Después repetir los recorridos públicos y generar el QR. No se versionaron credenciales ni enlaces privados. La documentación de despliegue recoge el bloqueo y los pasos concretos.
