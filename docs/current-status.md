@@ -1,10 +1,20 @@
 # Estado actual de Pucará Digital
 
-Actualizado el 2 de diciembre de 2026. El Hito 2 partió de `af9f5b7`, sincronizado con la rama principal de GitHub al inicio. El desarrollo activo usa el clon del escritorio de Windows.
+Actualizado el 4 de diciembre de 2026. El Hito 2 partió de `af9f5b7`, sincronizado con la rama principal de GitHub al inicio. El desarrollo activo usa el clon del escritorio de Windows.
+
+## Preparación Netlify y publicación reclamable — 4 de diciembre
+
+La base `9f54b23` se encontró limpia y ya sincronizada con GitHub: los dos commits informados como pendientes en el pedido habían sido subidos en la sesión anterior. `c636f13` configura Netlify para exportar únicamente Expo Web, desde raíz con pnpm 12.17.0/Node 24.16.0, publicando apps/mobile/dist/web. _redirects viaja con el artefacto y conserva recursos/rutas SPA. No se modificó la lógica de la aplicación ni se construyó Next para publicarlo.
+
+La CLI temporal de Netlify creó un proyecto nuevo e independiente: https://capable-empanada-8e6099.netlify.app, deploy `6b12e77391282b2864fbec43`. **El acceso HTTPS sin sesión responde 401 por protección temporal**; no se presenta como demo pública terminada. Falta reclamarlo personalmente en Netlify dentro del plazo de una hora y habilitar acceso sin contraseña. El enlace privado se abrió en Chrome y no se versionó. Sin cuenta/integración autenticada, esa acción está detenida a la espera del titular. No se tocaron proyectos ni dominios de Suplio.
+
+El ZIP local dist/pucara-digital-demo-netlify.zip contiene sólo los 59 archivos exportados, con index.html y _redirects en su raíz. Se revisaron patrones de credenciales y archivos sensibles. Pasaron instalación congelada, 135 tests, ESLint, TypeScript, formato y exportación web. Chromium y WebKit automatizados validaron once recorridos por motor: recursos/fuentes/iconos, cinco pestañas, rutas directas, recargas, layouts 320/390 px y horizontal, persistencia, aislamiento y reinicio, sin errores JS ni solicitudes externas. Los resultados son sobre la exportación servida localmente sin Metro; no equivalen a una prueba pública ni física.
+
+Siguiente paso: reclamar el proyecto y habilitar el acceso; después verificar desde HTTPS, generar el QR web definitivo y probar Safari/iPhone y Chrome/Android físicos. [Despliegue y pasos manuales](deployment.md).
 
 ## Persistencia local y reinicio — 2 de diciembre
 
-Base `6dbe867`, limpia y sincronizada con GitHub al comenzar; implementación local en `f29a910`, sin publicar. La web recupera reservas/créditos de Pádel, solicitudes/cancelaciones de Quinchos, inscripciones/cupos por integrante, entrenamientos (incluidos pesos opcionales y series) y cuotas/pagos/comprobantes simulados después de recargar. Cuenta incluye Reiniciar demo con confirmación; repone todos los ejemplos y descarta formularios abiertos. Los catálogos y las tres identidades no se guardan. No hay módulo wellness demo.
+Base `6dbe867`, limpia y sincronizada con GitHub al comenzar; implementación en `f29a910`, publicada junto con `9f54b23`. La web recupera reservas/créditos de Pádel, solicitudes/cancelaciones de Quinchos, inscripciones/cupos por integrante, entrenamientos (incluidos pesos opcionales y series) y cuotas/pagos/comprobantes simulados después de recargar. Cuenta incluye Reiniciar demo con confirmación; repone todos los ejemplos y descarta formularios abiertos. Los catálogos y las tres identidades no se guardan. No hay módulo wellness demo.
 
 Se usa localStorage únicamente en el adaptador web y después de montar. El documento versionado contiene la fecha base y operaciones locales validadas, reconstruidas mediante las mismas funciones demo existentes; no duplica reglas ni crea un backend. Se rechazan documentos corruptos, de otra versión o con operaciones incompatibles, recuperando los ejemplos completos. Sin almacenamiento, continúa en memoria y lo indica en Cuenta. Expo Go sigue en memoria, sin dependencias nuevas.
 

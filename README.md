@@ -18,6 +18,10 @@ El backend de desarrollo conserva identidad, autorización y comandos de pádel 
 
 Para retomar el trabajo, leer [AGENTS.md](AGENTS.md) (Codex), [CLAUDE.md](CLAUDE.md) y [estado actual](docs/current-status.md). Ver [roadmap](docs/roadmap.md) y [verificaciones](docs/verification.md).
 
+## Publicación de la demo
+
+La configuración de Netlify está en `netlify.toml` y apunta exclusivamente a `apps/mobile/dist/web`. La exportación incluye el fallback SPA para rutas directas. El paquete local `dist/pucara-digital-demo-netlify.zip` permite subir los archivos ya construidos. [Guía de despliegue y estado del sitio](docs/deployment.md).
+
 ## Preparación de la demo de navegador
 
 Expo incluye `react-native-web` 0.21.4 y `react-dom` 19.3.0 como dependencias de la app móvil. La exportación local se genera con `pnpm --filter @pucara/mobile exec expo export --platform web --output-dir dist/web`. Para las plataformas nativas, usar `pnpm --filter @pucara/mobile exec expo export --platform android --platform ios --output-dir dist/native`.
